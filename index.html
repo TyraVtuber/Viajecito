@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16304f">
+<meta name="description" content="Itinerario Ibagué · Piscilago · Bogotá (29 dic 2026 – 13 ene 2027): día a día, rutas, presupuesto y seguridad.">
+<title>Viaje Ibagué · Piscilago · Bogotá</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2316304f'/%3E%3Cpath d='M12 46l13-19 9 12 6-8 12 15z' fill='%23c9a36a'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f5f3ef; --surface:#fff; --surface-2:#f1ede6; --ink:#17202a; --muted:#69727d; --line:#e7e2d9;
+  --brand:#16304f; --accent:#c9a36a; --accent-ink:#8a6630;
+  --ibg:#2f6f4f; --pis:#167f96; --bog:#2c4f86; --warn:#a33b2c;
+  --r-lg:20px; --r:14px; --r-sm:10px;
+  --sh-1:0 1px 2px rgba(16,24,40,.05); --sh-2:0 6px 24px rgba(16,24,40,.08);
+  --ease:cubic-bezier(.22,.8,.24,1); --dur:280ms;
+  --nav-h:64px;
+  --font:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#0f1318; --surface:#171c23; --surface-2:#1f262f; --ink:#e9ecef; --muted:#9ba5b0; --line:#28303a;
+         --brand:#0f1e33; --accent:#d6b47f; --accent-ink:#e8c995; --ibg:#6dbb92; --pis:#59c2d6; --bog:#8fb0e0; --warn:#f08b7a;
+         --sh-1:none; --sh-2:none; }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--font);
+     overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+button,input{font-family:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);
+     -webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;
+     transition:border-color var(--dur) var(--ease)}
+.top.scrolled{border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:calc(56px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.logo{width:32px;height:32px;border-radius:9px;background:var(--brand);display:grid;place-items:center;flex:0 0 auto}
+.brand b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg-ctl{display:flex;background:var(--surface-2);border-radius:999px;padding:3px;position:relative;flex:0 0 auto}
+.seg-ctl button{position:relative;z-index:1;padding:6px 12px;font-size:12.5px;font-weight:700;border-radius:999px;color:var(--muted);transition:color var(--dur) var(--ease)}
+.seg-ctl button[aria-pressed="true"]{color:var(--ink)}
+.seg-ctl .thumb{position:absolute;top:3px;bottom:3px;left:3px;border-radius:999px;background:var(--surface);box-shadow:var(--sh-1);transition:transform var(--dur) var(--ease),width var(--dur) var(--ease)}
+.deskNav{display:none;gap:4px}
+.deskNav button{padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px;color:var(--muted);transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}
+.deskNav button[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow:var(--sh-1)}
+
+/* ---------- bottom nav (mobile) ---------- */
+.botNav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--surface) 92%,transparent);
+        -webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);border-top:1px solid var(--line);
+        padding-bottom:env(safe-area-inset-bottom)}
+.botNav .row{display:grid;grid-template-columns:repeat(6,1fr);height:var(--nav-h);max-width:560px;margin:0 auto}
+.botNav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:clamp(9.5px,2.9vw,11px);min-width:0;font-weight:600;color:var(--muted);transition:color var(--dur) var(--ease)}
+.botNav button svg{width:22px;height:22px;transition:transform var(--dur) var(--ease)}
+.botNav button[aria-current="page"]{color:var(--brand)}
+@media (prefers-color-scheme:dark){.botNav button[aria-current="page"]{color:var(--accent)}}
+.botNav button[aria-current="page"] svg{transform:translateY(-1px) scale(1.06)}
+.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+main{padding:12px 0 calc(var(--nav-h) + 28px + env(safe-area-inset-bottom))}
+@media (min-width:900px){ .botNav{display:none} .deskNav{display:flex} main{padding-bottom:48px} }
+
+/* ---------- generic ---------- */
+.view{animation:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-1)}
+.pad{padding:18px}
+.h-view{font:700 26px/1.2 var(--font);letter-spacing:-.02em;margin:10px 2px 2px}
+.sub{color:var(--muted);margin:0 2px 16px;font-size:14px}
+.label{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--surface-2)}
+.dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.grid2{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.grid2>*{min-width:0}
+@media (min-width:720px){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stack>*+*{margin-top:14px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-radius:var(--r-lg);background:linear-gradient(135deg,#16304f 0%,#244a77 100%);color:#fff;padding:22px 20px 20px;box-shadow:var(--sh-2)}
+.hero:after{content:"";position:absolute;right:-60px;bottom:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(201,163,106,.45),rgba(201,163,106,0) 70%)}
+.hero .label{color:#c9d6e8}
+.hero h1{font:700 clamp(26px,6.4vw,38px)/1.12 var(--font);letter-spacing:-.025em;margin:8px 0 6px;position:relative}
+.hero p{margin:0;color:#d6e0ee;font-size:14px;position:relative}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px;position:relative}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 10px;min-width:0}
+.stat b{display:block;font:700 clamp(14px,4.2vw,20px)/1.2 var(--font);overflow-wrap:anywhere}
+.stat span{font-size:11.5px;line-height:1.3;display:block;color:#cfdaea}
+.status{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:#eaf0f8;position:relative}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(201,163,106,.25)}
+
+/* ---------- day strip ---------- */
+.stripWrap{position:sticky;top:calc(56px + env(safe-area-inset-top));z-index:20;margin:16px -16px 0;padding:8px 16px 10px;background:color-mix(in srgb,var(--bg) 90%,transparent);
+           -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:2px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.strip::-webkit-scrollbar{display:none}
+.strip .sep{flex:0 0 auto;align-self:center;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 2px 0 6px;writing-mode:horizontal-tb}
+.dbtn{flex:0 0 auto;scroll-snap-align:center;width:54px;padding:8px 0 7px;border-radius:14px;background:var(--surface);border:1px solid var(--line);
+      display:flex;flex-direction:column;align-items:center;gap:1px;transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease),transform var(--dur) var(--ease),color var(--dur) var(--ease)}
+.dbtn small{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;transition:color var(--dur) var(--ease)}
+.dbtn b{font-size:17px;line-height:1.1}
+.dbtn .dot{margin-top:3px}
+.dbtn[aria-current="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface);transform:translateY(-1px)}
+.dbtn[aria-current="true"] small{color:color-mix(in srgb,var(--surface) 75%,transparent)}
+.dbtn.is-today{border-color:var(--accent)}
+.dbtn:active{transform:scale(.96)}
+
+/* ---------- day panel ---------- */
+.dayHead{display:flex;align-items:flex-start;gap:12px;margin:16px 2px 12px}
+.dayHead .meta{flex:1;min-width:0}
+.dayHead h2{font:700 clamp(21px,5.2vw,27px)/1.2 var(--font);letter-spacing:-.02em;margin:6px 0 2px}
+.dayHead .date{color:var(--muted);font-size:13.5px}
+.navArrows{display:flex;gap:6px;flex:0 0 auto}
+.arrow{width:40px;height:40px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;transition:background var(--dur) var(--ease),opacity var(--dur) var(--ease),transform 120ms}
+.arrow:active{transform:scale(.94)}
+.arrow[disabled]{opacity:.35;cursor:default}
+.arrow svg{width:18px;height:18px}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;min-width:0}
+.q b{display:block;font-size:clamp(13.5px,4vw,15px);line-height:1.3;overflow-wrap:anywhere}
+.q span{font-size:11.5px;color:var(--muted)}
+.tl{list-style:none;margin:0;padding:6px 18px 6px 18px}
+.tl li{position:relative;display:grid;grid-template-columns:78px 1fr;gap:10px;padding:11px 0 11px 18px}
+.tl li:before{content:"";position:absolute;left:3px;top:0;bottom:0;width:2px;background:var(--line)}
+.tl li:first-child:before{top:18px}.tl li:last-child:before{bottom:calc(100% - 18px)}
+.tl li:after{content:"";position:absolute;left:-1px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--surface);border:2.5px solid var(--c)}
+.tl time{font-weight:800;font-size:12.5px;color:var(--c);white-space:nowrap;padding-top:1px}
+.tl span{font-size:14.5px}
+.sec{margin-top:14px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.secHd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 6px}
+.secHd .ttl{display:flex;align-items:center;gap:10px;min-width:0}
+.secHd .ttl b{font-size:15px;letter-spacing:-.01em}
+.secHd .ttl small{display:block;color:var(--muted);font-size:12px;font-weight:500}
+.secIco{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:0 0 auto;background:color-mix(in srgb,var(--k,var(--bog)) 14%,transparent);color:var(--k,var(--bog))}
+.secIco svg{width:18px;height:18px}
+.count{font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.count.full{color:var(--ibg)}
+/* plan como checklist */
+.tl li{cursor:pointer;transition:opacity var(--dur) var(--ease)}
+.tl li:after{transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.tl li.done:after{background:var(--c);border-color:var(--c)}
+.tl li.done span{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--muted) 60%,transparent)}
+.tl li.done time{opacity:.55}
+.tl li:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.hint{font-size:12px;color:var(--muted);padding:0 16px 12px}
+/* cómo llegar */
+.legs{list-style:none;margin:0;padding:4px 16px 10px}
+.leg{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.leg:first-child{border-top:0}
+.leg .num{width:24px;height:24px;border-radius:50%;background:var(--surface-2);font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.leg .path{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:14.5px;font-weight:700;line-height:1.35}
+.leg .path .from{color:var(--muted);font-weight:600}
+.leg .path svg{width:14px;height:14px;color:var(--muted);flex:0 0 auto}
+.leg p{margin:3px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5}
+.leg p b{color:var(--ink);font-weight:700}
+.note{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.note svg{width:18px;height:18px;color:var(--accent-ink);margin:2px auto 0}
+.safeBox{margin:2px 16px 16px;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:12px 14px;border-radius:var(--r);
+         background:color-mix(in srgb,var(--warn) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--warn) 22%,transparent)}
+.safeBox .secIco{--k:var(--warn)}
+.safeBox b{display:block;font-size:13px;color:var(--warn);margin-bottom:2px}
+.safeBox span{font-size:13.5px;line-height:1.5}
+/* checklist rows compactos */
+.items{padding:0 16px 8px}
+.items .item{padding:11px 0}
+.add{display:flex;gap:8px;padding:8px 16px 16px}
+.add input{flex:1;min-width:0;font-size:16px;padding:10px 12px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
+.item .del{margin-left:auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--muted);flex:0 0 auto}
+.item .del svg{width:16px;height:16px}
+.item .del:hover{background:var(--surface-2)}
+.ringCard{display:flex;align-items:center;gap:16px}
+.ring{width:72px;height:72px;flex:0 0 auto;position:relative}
+.ring svg{width:72px;height:72px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7}
+.ring .bg{stroke:var(--surface-2)}
+.ring .fg{stroke:var(--ibg);stroke-linecap:round;transition:stroke-dashoffset 600ms var(--ease)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;letter-spacing:-.02em}
+.ringCard .t b{display:block;font-size:17px;letter-spacing:-.01em}
+.ringCard .t span{font-size:13px;color:var(--muted)}
+.ringCard .acts2{margin-left:auto;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.grp{border-top:1px solid var(--line)}
+.grp:first-child{border-top:0}
+.grp>button{width:100%;display:flex;align-items:center;gap:10px;padding:14px 16px;text-align:left}
+.grp>button b{flex:1;min-width:0;font-size:15px}
+.grp>button .chev{width:18px;height:18px;color:var(--muted);transition:transform var(--dur) var(--ease)}
+.grp[data-open="true"]>button .chev{transform:rotate(180deg)}
+.grp .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur) var(--ease)}
+.grp[data-open="true"] .body{grid-template-rows:1fr}
+.grp .body>div{overflow:hidden}
+.grp .sub2{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.mini{height:4px;border-radius:999px;background:var(--surface-2);overflow:hidden;width:54px;flex:0 0 auto}
+.mini i{display:block;height:100%;background:var(--ibg);transition:width 400ms var(--ease)}
+.lt-hide .item.on{display:none}
+@media (max-width:359px){.ringCard{flex-wrap:wrap}.ringCard .t{flex:1;min-width:0}.ringCard .acts2{margin-left:0;width:100%;align-items:stretch}.ringCard .acts2 .chip{justify-content:center}}
+.callouts{display:grid;gap:10px;margin-top:14px}
+@media (min-width:720px){.callouts{grid-template-columns:1fr 1fr}}
+.callout{border-radius:var(--r);padding:12px 14px;background:var(--surface);border:1px solid var(--line);font-size:14px}
+.callout .label{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.callout.route .label{color:var(--bog)}
+.callout.safe .label{color:var(--warn)}
+.callout svg{width:15px;height:15px}
+.maps{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px -16px 0;padding:2px 16px}
+.maps::-webkit-scrollbar{display:none}
+.mbtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);
+      text-decoration:none;font-size:13.5px;font-weight:600;white-space:nowrap;transition:background var(--dur) var(--ease),transform 120ms}
+.mbtn:active{transform:scale(.97)}
+.mbtn svg{width:16px;height:16px}
+.mbtn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+@media (prefers-color-scheme:dark){.mbtn.primary{background:var(--accent);border-color:var(--accent);color:#1a1a1a}}
+.acc{margin-top:14px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.acc>button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;text-align:left}
+.acc>button b{font-size:15px}
+.acc .chev{width:18px;height:18px;transition:transform var(--dur) var(--ease);color:var(--muted)}
+.acc[data-open="true"] .chev{transform:rotate(180deg)}
+.acc .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur) var(--ease)}
+.acc[data-open="true"] .body{grid-template-rows:1fr}
+.acc .body>div{overflow:hidden}
+.costRow{display:flex;justify-content:space-between;gap:14px;padding:9px 16px;font-size:14px;border-top:1px solid var(--line)}
+.costRow span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.costRow.total{background:var(--surface-2);font-weight:800}
+.links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:14px 2px 0;font-size:13.5px}
+.links a{color:var(--accent-ink);font-weight:600;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 50%,transparent)}
+.swipeHint{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+
+/* ---------- rutas ---------- */
+.base h3{margin:0;font:700 20px/1.2 var(--font)}
+.base .where{display:flex;gap:8px;margin-top:12px}
+.base input{flex:1;min-width:0;font-size:16px;padding:10px 12px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border-radius:var(--r-sm);font-weight:700;font-size:13.5px;
+     background:var(--ink);color:var(--surface);min-height:42px;transition:opacity var(--dur) var(--ease),transform 120ms}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--surface-2);color:var(--ink)}
+.dest{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.dest:first-of-type{border-top:0}
+.dest b{font-size:14.5px;font-weight:600;overflow-wrap:anywhere;min-width:0}
+.dest small{overflow-wrap:anywhere}
+.dest small{color:var(--muted);font-size:12.5px}
+.dest .price{text-align:right;font-size:13px;font-weight:700;white-space:nowrap;align-self:center}
+.dest a{grid-column:1/-1;font-size:12.5px;color:var(--accent-ink);font-weight:700;text-decoration:none;margin-top:2px}
+
+/* ---------- presupuesto ---------- */
+.big{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.big b{font:700 clamp(28px,7vw,38px)/1.1 var(--font);letter-spacing:-.02em}
+.bars{margin-top:14px}
+.bar{padding:10px 0;border-top:1px solid var(--line)}
+.bar:first-child{border-top:0}
+.bar .t{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.bar .t span:last-child{font-weight:700;white-space:nowrap}
+.track{height:8px;background:var(--surface-2);border-radius:999px;margin-top:7px;overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:var(--c,var(--accent));transition:width 700ms var(--ease)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.kv:first-child{border-top:0}
+.kv span:last-child{font-weight:700;white-space:nowrap}
+.tip{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.tip:first-child{border-top:0}
+.tip svg{width:18px;height:18px;color:var(--ibg);flex:0 0 auto;margin-top:2px}
+.ref{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
+.ref:first-child{border-top:0}
+.ref b{white-space:nowrap}
+.ref small{grid-column:1/-1;color:var(--muted);font-size:12.5px}
+
+/* ---------- seguridad ---------- */
+.sos{--sosbg:#a33b2c;display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:var(--r-lg);padding:16px 18px;background:var(--sosbg);color:#fff;text-decoration:none;box-shadow:var(--sh-2)}
+.sos b{font:700 30px/1 var(--font)}
+.rule{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.rule:first-child{border-top:0}
+.rule .ico{width:40px;height:40px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;color:var(--brand)}
+@media (prefers-color-scheme:dark){.rule .ico{color:var(--accent)}}
+.rule .ico svg{width:20px;height:20px}
+.rule b{display:block;margin-bottom:2px}
+.rule p{margin:0;font-size:14px;color:var(--muted)}
+
+/* ---------- checklist ---------- */
+.prog{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;background:var(--ibg);width:0;transition:width 500ms var(--ease)}
+.group+.group{margin-top:18px}
+.item{display:flex;align-items:center;gap:12px;padding:12px 2px;position:relative;border-top:1px solid var(--line);cursor:pointer;min-height:48px;user-select:none}
+.item:first-of-type,.items .item:first-child{border-top:0}
+.item input{position:absolute;opacity:0;pointer-events:none}
+.box{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;flex:0 0 auto;transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.box svg{width:14px;height:14px;color:#fff;opacity:0;transform:scale(.6);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.item input:checked+.box{background:var(--ibg);border-color:var(--ibg)}
+.item input:checked+.box svg{opacity:1;transform:none}
+.item .txt{transition:color var(--dur) var(--ease)}
+.item input:checked~.txt{color:var(--muted);text-decoration:line-through}
+.item input:focus-visible+.box{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- chips / segmented ---------- */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:13.5px;font-weight:600;
+      color:var(--muted);transition:background var(--dur) var(--ease),color var(--dur) var(--ease),border-color var(--dur) var(--ease),transform 120ms;min-height:40px}
+.chip svg{width:16px;height:16px}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.chips.sm .chip{padding:6px 11px;min-height:34px;font-size:12.5px}
+.tabs2{display:grid;grid-template-columns:1fr 1fr;background:var(--surface-2);border-radius:14px;padding:4px;position:relative}
+.tabs2 button{position:relative;z-index:1;padding:10px;border-radius:11px;font-weight:700;font-size:14.5px;color:var(--muted);transition:color var(--dur) var(--ease)}
+.tabs2 button[aria-pressed="true"]{color:var(--ink)}
+.tabs2 .thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:11px;background:var(--surface);box-shadow:var(--sh-1);transition:transform var(--dur) var(--ease)}
+.tabs2[data-sel="1"] .thumb{transform:translateX(100%)}
+.field{margin-top:16px}
+.field>.label{display:block;margin-bottom:8px}
+.originBox{margin-top:10px;display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur) var(--ease)}
+.originBox.open{grid-template-rows:1fr}
+.originBox>div{overflow:hidden}
+.originBox .inner{display:flex;gap:8px;padding:2px}
+.originBox input,.search input{flex:1;min-width:0;font-size:16px;padding:11px 12px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
+.originNote{font-size:12.5px;color:var(--muted);margin-top:8px}
+.search{position:relative;display:flex;margin:16px 0 6px}
+.search svg{position:absolute;left:12px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--muted)}
+.search input{padding-left:38px;background:var(--surface)}
+/* stepper */
+.steps{list-style:none;margin:0;padding:4px 16px 4px}
+.step{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:10px 0;position:relative}
+.step:not(:last-child):after{content:"";position:absolute;left:13px;top:38px;bottom:-10px;width:2px;background:var(--line)}
+.step .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:800;background:var(--surface-2);color:var(--ink);position:relative;z-index:1}
+.step.start .n{background:var(--c,var(--brand));color:#fff}
+.step .n svg{width:15px;height:15px}
+.step b{display:block;font-size:14.5px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.step small{color:var(--muted);font-size:12px}
+.go{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:999px;background:var(--surface-2);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform 120ms}
+.go:active{transform:scale(.96)}
+.go svg{width:14px;height:14px}
+.routeCard{margin-top:14px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.routeCard .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 4px}
+.routeCard .hd .label{flex:1;min-width:0}
+.routeCard .ft{display:flex;gap:8px;padding:6px 16px 16px;flex-wrap:wrap}
+.btn.primary{background:var(--brand);color:#fff}
+a.btn{text-decoration:none}
+@media (prefers-color-scheme:dark){.btn.primary{background:var(--accent);color:#1a1a1a}}
+.btn svg{width:16px;height:16px}
+/* destino */
+.dcard{padding:14px 16px;border-top:1px solid var(--line)}
+.dcard:first-child{border-top:0}
+.dcard .top2{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.dcard b{font-size:15px;font-weight:700;overflow-wrap:anywhere;min-width:0}
+.dcard .price{font-weight:700;font-size:13px;white-space:nowrap}
+.dmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.dmeta span{font-size:12px;padding:3px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);font-weight:600}
+.dmeta span.day{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--accent-ink)}
+.dcard .acts{display:flex;gap:8px;margin-top:10px}
+.dcard .acts .btn{flex:1;min-height:40px;font-size:13px}
+.empty{padding:24px 16px;text-align:center;color:var(--muted);font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:60;
+       background:var(--ink);color:var(--surface);padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:600;box-shadow:var(--sh-2);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease);
+       max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (min-width:900px){.toast{bottom:28px}}
+/* clima */
+.wxStatus{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.badge.live{color:var(--ibg)} .badge.live i{background:var(--ibg);box-shadow:0 0 0 3px color-mix(in srgb,var(--ibg) 25%,transparent)}
+.wxList{margin-top:14px}
+.wx{display:grid;grid-template-columns:46px 40px minmax(0,1fr);gap:10px;align-items:center;padding:12px 14px;border-top:1px solid var(--line);cursor:pointer;transition:background var(--dur) var(--ease)}
+.wx:first-child{border-top:0}
+.wx:hover{background:var(--surface-2)}
+.wx.sel{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.wx .d{text-align:center;line-height:1.1}
+.wx .d small{display:block;font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase}
+.wx .d b{font-size:18px}
+.wx .ico{width:40px;height:40px;display:grid;place-items:center}
+.wx .ico svg{width:34px;height:34px}
+.wx .place{font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
+.wx .place em{font-style:normal;color:var(--muted);font-weight:500}
+.rangeRow{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;gap:8px;align-items:center;margin-top:6px;font-size:13px;font-variant-numeric:tabular-nums}
+.rangeRow span:first-child{text-align:right;color:var(--muted);font-weight:600}
+.rangeRow span:last-child{font-weight:800}
+.range{height:6px;border-radius:999px;background:var(--surface-2);position:relative}
+.range i{position:absolute;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,#5b9bd5,#e9b44c 55%,#e07a4f)}
+.wx .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.wx .tags span{font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--surface-2);font-weight:600;color:var(--muted)}
+.wx .tags span.rain{color:var(--bog);background:color-mix(in srgb,var(--bog) 13%,transparent)}
+.wx .extra{grid-column:3;font-size:12px;color:var(--muted);margin-top:2px}
+.q.click{cursor:pointer;transition:border-color var(--dur) var(--ease)}
+.q.click:hover{border-color:var(--accent)}
+.q .wxq{display:flex;align-items:center;gap:6px}
+.q .wxq svg{width:22px;height:22px;flex:0 0 auto}
+.wxi{fill:none}
+.sun{color:#e9a62a}.cl{color:#8a96a3}.rn{color:#4a86c5}.st{color:#7a6bc4}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:28px;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:1ms!important;animation-duration:1ms!important}}
+@media print{.top,.botNav,.stripWrap,.navArrows,.maps,.swipeHint{display:none!important}.acc .body{grid-template-rows:1fr!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M16 13h2M3 10h18M6 6l10-3 1 3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L6.8 5M3.5 12l1.2 1.2L6.8 11M3.5 18l1.2 1.2L6.8 17"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="3"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5M5 16h14M5 16v2M19 16v2"/><circle cx="8" cy="13" r="1"/><circle cx="16" cy="13" r="1"/></symbol>
+  <symbol id="i-city" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l5-3v15M10 21V4l9 4v13M13 10h3M13 14h3M7 12h1M7 16h1"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M6 4h12l-1.5 16h-9z"/><path d="M6.6 9h10.8"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 9a4.5 4.5 0 0 1 .5 9z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6" fill="#f2b632" stroke="none"/><path d="M16 3v3M16 26v3M3 16h3M26 16h3M6.8 6.8l2.1 2.1M23.1 23.1l2.1 2.1M6.8 25.2l2.1-2.1M23.1 8.9l2.1-2.1" stroke="#f2b632" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-psun" viewBox="0 0 32 32"><circle cx="12" cy="12" r="5" fill="#f2b632"/><path d="M12 3v2M3 12h2M5.6 5.6l1.4 1.4M18.4 5.6l-1.4 1.4" stroke="#f2b632" stroke-width="2" stroke-linecap="round"/><path d="M10 26a5 5 0 0 1-.6-9.96A6.5 6.5 0 0 1 22 15a4.5 4.5 0 0 1 .5 11z" fill="#c3ccd6"/></symbol>
+  <symbol id="i-cloudy" viewBox="0 0 32 32"><path d="M9 25a5.5 5.5 0 0 1-.7-10.95A7.5 7.5 0 0 1 22.6 12.5 5.5 5.5 0 0 1 23 25z" fill="#aab5c1"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 32 32"><path d="M9 20a5.5 5.5 0 0 1-.7-10.95A7.5 7.5 0 0 1 22.6 7.5 5.5 5.5 0 0 1 23 20z" fill="#aab5c1"/><path d="M11 23l-1.5 4M16.5 23L15 27M22 23l-1.5 4" stroke="#4a86c5" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-shower" viewBox="0 0 32 32"><circle cx="11" cy="10" r="4.5" fill="#f2b632"/><path d="M10 22a5 5 0 0 1-.6-9.96A6.5 6.5 0 0 1 22 11a4.5 4.5 0 0 1 .5 11z" fill="#c3ccd6"/><path d="M13 24.5l-1.2 3M18.5 24.5l-1.2 3" stroke="#4a86c5" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-storm" viewBox="0 0 32 32"><path d="M9 19a5.5 5.5 0 0 1-.7-10.95A7.5 7.5 0 0 1 22.6 6.5 5.5 5.5 0 0 1 23 19z" fill="#8f9aa6"/><path d="M17 19l-4 6h4l-2 5" stroke="#e9a62a" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fog" viewBox="0 0 32 32"><path d="M6 12h20M4 17h24M7 22h18" stroke="#aab5c1" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-therm" viewBox="0 0 24 24"><path d="M14 14.5V5a2 2 0 0 0-4 0v9.5a4 4 0 1 0 4 0z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+  <symbol id="i-loc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M8 21v-3M16 21v-3"/><circle cx="8.5" cy="14.5" r=".8"/><circle cx="15.5" cy="14.5" r=".8"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="1.8"/><path d="M10 21l2-6 3 3v3M9 12l2-4 4 1 2 4M11 8l-1 5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-safe" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 64 64" width="20" height="20"><path d="M8 50l15-22 10 13 7-9 16 18z" fill="#c9a36a"/></svg></div>
+      <b>Ibagué · Piscilago · Bogotá</b>
+    </div>
+    <nav class="deskNav" aria-label="Secciones" id="deskNav"></nav>
+    <div class="seg-ctl" role="group" aria-label="Moneda" id="curCtl">
+      <span class="thumb" aria-hidden="true"></span>
+      <button data-cur="COP" aria-pressed="true">COP</button>
+      <button data-cur="CLP" aria-pressed="false">CLP</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <!-- VIAJE -->
+  <section class="view" id="v-viaje" aria-label="Itinerario">
+    <div class="hero">
+      <div class="label">Itinerario de viaje</div>
+      <h1>Ibagué, Piscilago y Bogotá</h1>
+      <p>29 de diciembre de 2026 — 13 de enero de 2027</p>
+      <div class="stats">
+        <div class="stat"><b>16 días</b><span>15 noches</span></div>
+        <div class="stat"><b>3 destinos</b><span>2 Airbnb</span></div>
+        <div class="stat"><b id="heroTotal">—</b><span id="heroCur">por persona</span></div>
+      </div>
+      <div class="status"><i></i><span id="status">—</span></div>
+    </div>
+    <div class="stripWrap"><div class="strip" id="strip" role="tablist" aria-label="Días del viaje"></div></div>
+    <div id="dayPanel" aria-live="polite"></div>
+    <p class="swipeHint" id="swipeHint">Desliza a los lados para cambiar de día</p>
+  </section>
+
+  <!-- CLIMA -->
+  <section class="view" id="v-clima" hidden aria-label="Clima">
+    <h2 class="h-view">Clima día a día</h2>
+    <p class="sub">Temperatura, lluvia y qué ropa llevar en cada destino. Toca un día para ver su plan.</p>
+    <div class="card pad">
+      <div class="wxStatus"><span class="badge" id="wxBadge"><i></i><span>—</span></span>
+        <button class="btn ghost" id="wxRefresh"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Actualizar</button></div>
+      <p class="sub" id="wxNote" style="margin:10px 0 0;font-size:12.5px"></p>
+    </div>
+    <div class="card wxList" id="wxList"></div>
+    <p class="sub" style="margin-top:12px;font-size:12px">Pronóstico en vivo de Open-Meteo (gratuito, sin registro). Antes de 16 días se muestra el promedio histórico aproximado de diciembre y enero.</p>
+  </section>
+
+  <!-- RUTAS -->
+  <section class="view" id="v-rutas" hidden aria-label="Rutas">
+    <h2 class="h-view">Rutas</h2>
+    <p class="sub">Elige ciudad, desde dónde salen y cómo se van a mover. Cada botón abre Google Maps con la ruta lista.</p>
+    <div class="card pad">
+      <div class="tabs2" id="rCity" data-sel="0"><span class="thumb" aria-hidden="true"></span><button data-c="ibg" aria-pressed="true">Ibagué</button><button data-c="bog" aria-pressed="false">Bogotá</button></div>
+      <div class="field"><span class="label">Salir desde</span>
+        <div class="chips" id="rFrom">
+          <button class="chip" data-f="me"><svg class="ic" aria-hidden="true"><use href="#i-loc"/></svg>Mi ubicación</button>
+          <button class="chip" data-f="home"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Airbnb</button>
+        </div>
+        <div class="originBox" id="originBox"><div><div class="inner"><input id="originInput" aria-label="Dirección del Airbnb" autocomplete="street-address"><button class="btn" id="originSave">Guardar</button></div>
+          <div class="originNote">Escriban la dirección exacta del Airbnb si quieren rutas más precisas. Se guarda solo en este dispositivo.</div></div></div>
+      </div>
+      <div class="field"><span class="label">Cómo ir</span>
+        <div class="chips" id="rMode">
+          <button class="chip" data-m="driving"><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg>En app</button>
+          <button class="chip" data-m="transit"><svg class="ic" aria-hidden="true"><use href="#i-bus"/></svg>Bus / TransMilenio</button>
+          <button class="chip" data-m="walking"><svg class="ic" aria-hidden="true"><use href="#i-walk"/></svg>A pie</button>
+        </div>
+      </div>
+    </div>
+    <div id="rDay"></div>
+    <div class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="rSearch" type="search" placeholder="Buscar destino…" aria-label="Buscar destino" autocomplete="off"></div>
+    <div class="card" id="rList"></div>
+    <p class="sub" style="margin-top:12px;font-size:12.5px">Tiempos y valores aproximados en Uber, DiDi, Cabify o inDrive; cambian con el tráfico y la hora. «Copiar» guarda el destino para pegarlo en la app de transporte.</p>
+  </section>
+
+  <!-- GASTOS -->
+  <section class="view" id="v-gastos" hidden aria-label="Presupuesto">
+    <h2 class="h-view">Presupuesto</h2>
+    <p class="sub">Por persona, para dos viajeros. No incluye Airbnb (ya cubierto) ni vuelos.</p>
+    <div class="stack">
+      <div class="card pad">
+        <div class="big"><div><div class="label">Total estimado</div><b id="bTotal">—</b></div><span class="pill" id="bAlt">—</span></div>
+        <div class="bars" id="bars"></div>
+      </div>
+      <div class="grid2">
+        <div class="card pad"><div class="label" style="margin-bottom:6px">Por tramo</div><div id="tramos"></div></div>
+        <div class="card pad"><div class="label" style="margin-bottom:6px">Cómo se economizó</div><div id="ahorro"></div></div>
+      </div>
+      <div class="card pad"><div class="label" style="margin-bottom:6px">Precios de referencia 2026</div><div id="refs"></div>
+        <p class="sub" style="margin:12px 0 0;font-size:12.5px">Donde no hay tarifa 2026 publicada se presupuestó un poco por encima de la última conocida, porque los precios suben cada 1 de enero.</p></div>
+    </div>
+  </section>
+
+  <!-- SEGURIDAD -->
+  <section class="view" id="v-seguridad" hidden aria-label="Seguridad">
+    <h2 class="h-view">Seguridad</h2>
+    <p class="sub">Lo esencial para moverse tranquilos.</p>
+    <div class="stack">
+      <a class="sos" href="tel:123"><span><b style="font:700 16px var(--font)">Emergencias</b><br><small>Policía, ambulancia y bomberos · toca para llamar</small></span><b>123</b></a>
+      <div class="card pad" id="rules"></div>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section class="view" id="v-lista" hidden aria-label="Checklist">
+    <h2 class="h-view">Checklist</h2>
+    <p class="sub">Marquen lo que ya está listo. Todo se guarda en este dispositivo.</p>
+    <div class="tabs2" id="lTabs" data-sel="0"><span class="thumb" aria-hidden="true"></span><button data-t="gen" aria-pressed="true">Antes del viaje</button><button data-t="day" aria-pressed="false">Día a día</button></div>
+    <div class="card pad ringCard" style="margin-top:14px">
+      <div class="ring"><svg viewBox="0 0 72 72"><circle class="bg" cx="36" cy="36" r="31"/><circle class="fg" id="ringFg" cx="36" cy="36" r="31" stroke-dasharray="194.8" stroke-dashoffset="194.8"/></svg><b id="ringPct">0%</b></div>
+      <div class="t"><b id="lProg">—</b><span id="lSub">—</span></div>
+      <div class="acts2"><button class="chip" id="lHide" aria-pressed="false">Ocultar listos</button></div>
+    </div>
+    <div class="card" id="lGen" style="margin-top:14px"></div>
+    <div class="card" id="lDay" style="margin-top:14px" hidden></div>
+    <div style="display:flex;justify-content:center;margin-top:14px"><button class="btn ghost" id="cReset">Reiniciar esta lista</button></div>
+  </section>
+
+  <footer>Valores por persona en pesos colombianos (COP), con referencia en pesos chilenos (CLP) a 1 COP = 0,2952 CLP (1 dic 2026). Verifiquen tarifas antes de pagar.</footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<nav class="botNav" aria-label="Secciones"><div class="row" id="botNav"></div></nav>
+
+<script>
+(()=>{
+"use strict";
+const D = {"rate": 0.2952, "imprev": 0.1, "days": [{"n": 1, "iso": "2026-12-29", "wd": "Mar", "dn": "29", "city": "Ibagué", "date": "Martes 29 de diciembre", "title": "Llegada y centro histórico", "plan": [["2:00 p. m.", "Llegada al Airbnb e instalación. Mercado para los desayunos de la semana."], ["4:00 p. m.", "Plaza de Bolívar, Catedral Primada y Conservatorio del Tolima, la casa de la música colombiana."], ["7:00 p. m.", "Cena tranquila cerca del Airbnb, en la zona comercial de la Calle 60."]], "ruta": "Airbnb → Plaza de Bolívar: unos 6 km, 15–20 min en Uber, DiDi o inDrive. Regreso en app; la Calle 60 queda a pocos minutos del Airbnb.", "seg": "El centro se recorre de día. Después de las 7:00 p. m., moverse solo en app.", "links": [["Ibagué, capital musical", "https://colombia.travel/es/ibague/conoce-el-conservatorio-del-tolima"], ["Ver fotos", "https://www.google.com/search?tbm=isch&q=Conservatorio+del+Tolima+Ibagu%C3%A9"]], "maps": [["Plaza de Bolívar", "Plaza de Bolívar, Ibagué, Tolima"]], "costos": [["Desayuno (mercado)", 12000, "Comidas"], ["Merienda: achiras y café", 10000, "Comidas"], ["Cena", 35000, "Comidas"], ["Apps: 2 trayectos (compartidos)", 10000, "Transporte"]], "bring": ["Documento de identidad", "Efectivo en billetes pequeños"], "wx": ["ibg"]}, {"n": 2, "iso": "2026-12-30", "wd": "Mié", "dn": "30", "city": "Ibagué", "date": "Miércoles 30 de diciembre", "title": "Jardín botánico, Panóptico y vista nocturna", "plan": [["8:30 a. m.", "Jardín Botánico San Jorge: senderos de bosque, aves, mariposas y miradores (abre de 8:00 a. m. a 4:00 p. m.)."], ["12:30 p. m.", "Almuerzo en el centro."], ["2:00 p. m.", "Museo Panóptico: la antigua cárcel de 1905, hoy museo de los 47 municipios del Tolima. Gratis, de martes a domingo de 2:00 a 5:00 p. m."], ["5:30 p. m.", "Atardecer y cena sencilla con la ciudad iluminada en el Mirador Tesorito (sector Ancón) o El Totumo."]], "ruta": "Airbnb → San Jorge (vía Las Nieves): 20 min en app · San Jorge → centro: 10 min · centro → Panóptico (Calle 10, barrio Belén): 5 min · Panóptico → mirador: 20 min · mirador → Airbnb: pedir la app desde el restaurante.", "seg": "En el mirador, esperar el carro dentro del restaurante.", "links": [["Museo Panóptico", "https://laotraverdad.co/el-museo-panoptico-de-ibague-un-viaje-cultural-gratuito-por-la-historia-del-tolima"], ["Miradores de Ibagué", "https://www.pulzo.com/economia/planes-hacer-ibague-6-actividades-bajo-presupuesto-grati-PP3047861A"], ["Ver fotos", "https://www.google.com/search?tbm=isch&q=Museo+Pan%C3%B3ptico+Ibagu%C3%A9"]], "maps": [["Jardín Botánico San Jorge", "Jardín Botánico San Jorge, Ibagué"], ["Museo Panóptico", "Museo Panóptico, Ibagué"], ["Mirador Tesorito", "Mirador Tesorito, Ibagué"]], "costos": [["Entrada Jardín Botánico San Jorge (estimado)", 12000, "Entradas y tours"], ["Museo Panóptico", 0, "Entradas y tours"], ["Desayuno (mercado)", 12000, "Comidas"], ["Almuerzo (menú del día)", 20000, "Comidas"], ["Cena sencilla en el mirador", 40000, "Comidas"], ["Apps: 5 trayectos (compartidos)", 25000, "Transporte"]], "bring": ["Zapatos cómodos", "Agua", "Bloqueador"], "wx": ["ibg"]}, {"n": 3, "iso": "2026-12-31", "wd": "Jue", "dn": "31", "city": "Ibagué", "date": "Jueves 31 de diciembre", "title": "La Martinica y noche de fin de año", "plan": [["8:00 a. m.", "Parque Museo La Martinica: caminata ecológica por los cerros y mirador con vista a toda la ciudad. Llevar agua y gorra."], ["12:30 p. m.", "Almuerzo y tarde de descanso en el Airbnb."], ["8:00 p. m.", "Cena de fin de año reservada, mejor cerca del Airbnb (zona de la Calle 60) para no depender de trayectos largos esa noche."]], "ruta": "Airbnb → La Martinica (cerros del suroccidente): unos 25 min en app. Esa noche las apps tienen tarifa dinámica alta: pedir el regreso antes de la 1:00 a. m. o caminar si el restaurante queda en la misma zona.", "seg": "No aceptar bebidas de desconocidos en la celebración. Tener la app del regreso lista antes de salir.", "links": [["Guía de turismo del Tolima", "https://www.eltiempo.com/mas-contenido/guia-rapida-de-turismo-tolimense-3354464"], ["Ver fotos", "https://www.google.com/search?tbm=isch&q=Parque+La+Martinica+Ibagu%C3%A9+mirador"]], "maps": [["Parque Museo La Martinica", "Parque La Martinica, Ibagué"]], "costos": [["Entrada La Martinica (estimado)", 10000, "Entradas y tours"], ["Desayuno (mercado)", 12000, "Comidas"], ["Almuerzo (menú del día)", 20000, "Comidas"], ["Cena de fin de año", 120000, "Comidas"], ["Apps: 4 trayectos, con tarifa dinámica", 30000, "Transporte"]], "bring": ["Reserva de la cena confirmada", "Chaqueta ligera para la noche", "Regreso pedido antes de la 1:00 a. m."], "wx": ["ibg"]}, {"n": 4, "iso": "2027-01-01", "wd": "Vie", "dn": "1", "city": "Ibagué", "date": "Viernes 1 de enero", "title": "Día de descanso", "plan": [["Mañana", "Libre para descansar."], ["1:00 p. m.", "Almuerzo campestre en la vía al Cañón del Combeima: lechona o tamal tolimense."], ["4:00 p. m.", "Regreso al Airbnb y tarde tranquila."]], "ruta": "Airbnb → restaurantes de la vía al Combeima: 20–30 min en app. Acordar el regreso con el mismo conductor, porque el 1 de enero hay pocos carros disponibles.", "seg": "Muchos negocios abren tarde o cierran: confirmar por teléfono antes de salir.", "links": [["Ver fotos", "https://www.google.com/search?tbm=isch&q=lechona+tolimense"]], "maps": [["Vía al Cañón del Combeima", "Cañón del Combeima, Ibagué"]], "costos": [["Desayuno (mercado)", 12000, "Comidas"], ["Almuerzo campestre", 35000, "Comidas"], ["Cena con mercado en el Airbnb", 15000, "Comidas"], ["Apps: ida y vuelta (compartido)", 25000, "Transporte"]], "bring": ["Confirmar horarios por teléfono", "Acordar el regreso con el conductor"], "wx": ["ibg"]}, {"n": 5, "iso": "2027-01-02", "wd": "Sáb", "dn": "2", "city": "Ibagué", "date": "Sábado 2 de enero", "title": "Cañón del Combeima", "plan": [["7:00 a. m.", "Salida en app (inDrive) hasta Juntas, acordando con el mismo conductor la hora de regreso."], ["8:00 a. m.", "Villa Restrepo y Juntas: vista al Nevado del Tolima antes de que se nuble."], ["11:00 a. m.", "Finca La Rivera y su teleférico a lo alto del cañón."], ["1:30 p. m.", "Almuerzo de trucha en Juntas y chocolate con queso."], ["4:30 p. m.", "Regreso a Ibagué."]], "ruta": "Airbnb → Juntas: unos 30 km, 1 h por la vía del cañón. Acordar ida y regreso con el mismo conductor sale más barato que un carro todo el día y evita quedarse sin transporte en la montaña.", "seg": "Llevar chaqueta e impermeable. No caminar solos por senderos sin guía.", "links": [["Cañón del Combeima", "https://es.wikipedia.org/wiki/Ca%C3%B1%C3%B3n_del_Combeima"], ["Ver fotos", "https://www.google.com/search?tbm=isch&q=Ca%C3%B1%C3%B3n+del+Combeima+Nevado+del+Tolima"]], "maps": [["Juntas, Combeima", "Juntas, Ibagué, Tolima"]], "costos": [["Carro ida y vuelta con regreso acordado (≈ $120.000, compartido)", 60000, "Transporte"], ["Teleférico La Rivera (estimado)", 40000, "Entradas y tours"], ["Desayuno (mercado)", 12000, "Comidas"], ["Almuerzo de trucha", 30000, "Comidas"], ["Cena con mercado en el Airbnb", 15000, "Comidas"]], "bring": ["Chaqueta e impermeable", "Efectivo para el pueblo", "Agua y algo de comer"], "wx": ["comb"]}, {"n": 6, "iso": "2027-01-03", "wd": "Dom", "dn": "3", "city": "Ibagué", "date": "Domingo 3 de enero", "title": "Excursión a Honda", "plan": [["6:30 a. m.", "App del Airbnb a la Terminal de Transportes de Ibagué."], ["7:00 a. m.", "Bus a Honda (unas 2 h). Comprar el tiquete en taquilla."], ["9:30 a. m.", "Puentes sobre el Magdalena, la Calle de las Trampas y el Museo del Río Magdalena."], ["1:00 p. m.", "Almuerzo de pescado a orillas del río."], ["3:30 p. m.", "Bus de regreso: comprar el tiquete apenas lleguen a Honda. Llegada a Ibagué antes de las 7:00 p. m."]], "ruta": "Airbnb → Terminal de Ibagué: unos 6 km, 15 min en app. En Honda todo se recorre a pie.", "seg": "Honda es muy caliente: agua, gorra y bloqueador. Volver de día.", "links": [["Honda (Tolima)", "https://es.wikipedia.org/wiki/Honda_(Tolima)"], ["Ver fotos", "https://www.google.com/search?tbm=isch&q=Honda+Tolima+puentes+r%C3%ADo+Magdalena"]], "maps": [["Terminal de Ibagué", "Terminal de Transportes de Ibagué"], ["Honda", "Honda, Tolima"]], "costos": [["Bus Ibagué–Honda ida y vuelta", 80000, "Transporte"], ["Apps a la terminal (compartidas)", 10000, "Transporte"], ["Museo del Río Magdalena (estimado)", 10000, "Entradas y tours"], ["Desayuno (mercado)", 12000, "Comidas"], ["Almuerzo de pescado", 30000, "Comidas"], ["Cena con mercado en el Airbnb", 15000, "Comidas"]], "bring": ["Gorra y bloqueador", "Agua", "Efectivo para el bus"], "wx": ["honda"]}, {"n": 7, "iso": "2027-01-04", "wd": "Lun", "dn": "4", "city": "Ibagué", "date": "Lunes 4 de enero", "title": "Cascada La Plata, la más alta del Tolima", "plan": [["7:00 a. m.", "Recogida del tour en el Airbnb. Reservar con un operador local de Ibagué, que suele salir más barato que las plataformas internacionales."], ["8:00 a. m.", "Caminata guiada de 7,2 km por el cañón del Combeima, entre puentes, fincas y manantiales, hasta la cascada La Plata (unos 490 m de caída) y La Platica."], ["1:00 p. m.", "Regreso al Airbnb (unas 5 h 30 min en total) y tarde libre."]], "ruta": "El tour recoge y devuelve en el Airbnb. Darles la dirección completa con el número del apartamento.", "seg": "Zapatos con agarre y ropa para mojarse. Contratar solo operadores con Registro Nacional de Turismo (RNT).", "links": [["Tour a la cascada La Plata", "https://www.civitatis.com/es/ibague/senderismo-cascada-plata/"], ["Ver fotos", "https://www.google.com/search?tbm=isch&q=Cascada+La+Plata+Ibagu%C3%A9+Pastales"]], "maps": [["Cascada La Plata", "Cascada La Plata, Pastales, Ibagué"]], "costos": [["Tour con operador local: transporte, guía y entrada (estimado)", 160000, "Entradas y tours"], ["Desayuno (mercado)", 12000, "Comidas"], ["Almuerzo (menú del día)", 20000, "Comidas"], ["Cena", 25000, "Comidas"]], "bring": ["Zapatos con agarre", "Ropa para mojarse y muda seca", "Bolsa impermeable para el celular"], "wx": ["plata"]}, {"n": 8, "iso": "2027-01-05", "wd": "Mar", "dn": "5", "city": "Ibagué", "date": "Martes 5 de enero", "title": "Cultura y despedida de Ibagué", "plan": [["10:00 a. m.", "Museo de Arte del Tolima."], ["12:30 p. m.", "Almuerzo tolimense en el centro: lechona, tamal o viudo de pescado."], ["3:00 p. m.", "Teatro Tolima (revisar programación) y compra de achiras y recuerdos."], ["7:00 p. m.", "Cena de despedida cerca del Airbnb y maletas listas."]], "ruta": "Airbnb ↔ centro: 15–20 min en app.", "seg": "Mañana se madruga: dejar pedido el despertador y la app lista para las 6:00 a. m.", "links": [["Ver fotos", "https://www.google.com/search?tbm=isch&q=Teatro+Tolima+Ibagu%C3%A9"]], "maps": [["Museo de Arte del Tolima", "Museo de Arte del Tolima, Ibagué"], ["Teatro Tolima", "Teatro Tolima, Ibagué"]], "costos": [["Museo y teatro (estimado)", 15000, "Entradas y tours"], ["Desayuno (mercado)", 12000, "Comidas"], ["Almuerzo tolimense", 25000, "Comidas"], ["Cena de despedida", 40000, "Comidas"], ["Recuerdos (opcional)", 20000, "Extras"], ["Apps: 2 trayectos (compartidos)", 10000, "Transporte"]], "bring": ["Maleta lista para mañana", "Despertador a las 6:00 a. m."], "wx": ["ibg"]}, {"n": 9, "iso": "2027-01-06", "wd": "Mié", "dn": "6", "city": "Bogotá", "date": "Miércoles 6 de enero", "title": "Rumbo a Bogotá y noche de cine", "plan": [["6:00 a. m.", "App del Airbnb a la Terminal de Ibagué."], ["6:30 a. m.", "Bus directo a Bogotá (Bolivariano o Velotax), unas 4–5 h, hasta la Terminal Salitre."], ["12:00 m.", "App de la Terminal Salitre al Airbnb (30–45 min). Almuerzo en el Parque de la 93, a dos cuadras."], ["Tarde", "Descanso: Bogotá está a 2.600 m."], ["6:30 p. m.", "Cine en una sala 2D de Cine Colombia Andino, a 10 min."]], "ruta": "Terminal Salitre → Airbnb: unos 10 km por la Calle 26 y la Avenida 68 o la NQS. Airbnb → Andino (Carrera 11 con Calle 82): 1,5 km, 10 min en app.", "seg": "En la Terminal Salitre, pedir la app desde la zona de llegadas y no aceptar ofertas de transporte informal.", "links": [["Cartelera Cine Colombia", "https://www.cinecolombia.com/"], ["Ver fotos", "https://www.google.com/search?tbm=isch&q=Parque+de+la+93+Bogot%C3%A1"]], "maps": [["Terminal Salitre", "Terminal de Transporte Salitre, Bogotá"], ["Cine Colombia Andino", "Centro Comercial Andino, Bogotá"]], "costos": [["Bus Ibagué–Bogotá", 50000, "Transporte"], ["Apps: terminal Ibagué, Salitre → Airbnb y cine (compartidas)", 25000, "Transporte"], ["Boleta de cine (sala 2D)", 22000, "Entradas y tours"], ["Desayuno en ruta", 10000, "Comidas"], ["Almuerzo (menú del día)", 22000, "Comidas"], ["Cena o combo de cine", 30000, "Comidas"]], "bring": ["Boletas de cine", "Maleta adelante en el bus"], "wx": ["bog"]}, {"n": 10, "iso": "2027-01-07", "wd": "Jue", "dn": "7", "city": "Piscilago", "date": "Jueves 7 de enero", "title": "Pasadía en Piscilago con bus incluido", "plan": [["5:45 a. m.", "App del Airbnb al Centro Comercial Mercurio, en Soacha (50–70 min a esa hora)."], ["7:00 a. m.", "Bus del plan «Piscilago con Todo» (confirmar la hora exacta al comprar)."], ["10:00 a. m.", "Parque: toboganes, piscina de olas, río lento y zona de animales. Almuerzo y helado incluidos."], ["4:00 p. m.", "Bus de regreso al Centro Comercial Mercurio."], ["7:30 p. m.", "App desde el centro comercial al Airbnb."]], "ruta": "Airbnb → Centro Comercial Mercurio: unos 25 km por la Autopista Sur. Pedir la app de regreso desde dentro del centro comercial.", "seg": "Llevar poco efectivo y el celular en bolsa impermeable. Usar los casilleros del parque.", "links": [["Piscilago (sitio oficial)", "https://www.piscilago.co/"], ["Ver fotos", "https://www.google.com/search?tbm=isch&q=Piscilago+parque+acu%C3%A1tico"]], "maps": [["Centro Comercial Mercurio", "Centro Comercial Mercurio, Soacha"], ["Piscilago", "Piscilago, Nilo, Cundinamarca"]], "costos": [["Plan «Piscilago con Todo», no afiliado (estimado 2026)", 150000, "Entradas y tours"], ["Apps al Mercurio ida y vuelta (compartidas)", 60000, "Transporte"], ["Desayuno (mercado)", 12000, "Comidas"], ["Cena", 25000, "Comidas"], ["Casillero y bloqueador", 10000, "Extras"]], "bring": ["Vestido de baño y toalla", "Bloqueador", "Bolsa impermeable", "Poco efectivo"], "wx": ["pis"]}, {"n": 11, "iso": "2027-01-08", "wd": "Vie", "dn": "8", "city": "Bogotá", "date": "Viernes 8 de enero", "title": "La Candelaria: arte urbano y estrellas", "plan": [["9:30 a. m.", "App al Chorro de Quevedo (30–40 min)."], ["10:00 a. m.", "Free tour del grafiti por La Candelaria (2 h 30 min), pasando por la Plaza de Bolívar."], ["1:00 p. m.", "Almuerzo en La Candelaria: ajiaco santafereño."], ["3:00 p. m.", "Planetario de Bogotá, junto al Parque de la Independencia: película o charla bajo el domo."], ["5:00 p. m.", "App hacia la Zona G y cena. Regreso al Airbnb (10 min)."]], "ruta": "Airbnb → Chorro de Quevedo: unos 9 km por la Carrera 7 o la Circunvalar · Candelaria → Planetario: 15 min caminando de día, por la Carrera 7 · Planetario → Zona G: 15 min en app.", "seg": "Salir del centro antes de que oscurezca. Celular guardado en la calle.", "links": [["Free tour del grafiti", "https://www.civitatis.com/es/bogota/free-tour-grafiti-bogota/"], ["Planetario de Bogotá", "https://es.wikipedia.org/wiki/Planetario_de_Bogot%C3%A1"], ["Ver fotos", "https://www.google.com/search?tbm=isch&q=grafiti+La+Candelaria+Bogot%C3%A1"]], "maps": [["Chorro de Quevedo", "Chorro de Quevedo, Bogotá"], ["Planetario de Bogotá", "Planetario de Bogotá"]], "costos": [["Propina del free tour (sugerida)", 30000, "Entradas y tours"], ["Planetario (estimado)", 20000, "Entradas y tours"], ["Apps: 3 trayectos (compartidos)", 30000, "Transporte"], ["Desayuno (mercado)", 15000, "Comidas"], ["Almuerzo: ajiaco", 30000, "Comidas"], ["Cena en la Zona G", 40000, "Comidas"]], "bring": ["Zapatos cómodos", "Chaqueta"], "wx": ["bog"]}, {"n": 12, "iso": "2027-01-09", "wd": "Sáb", "dn": "9", "city": "Bogotá", "date": "Sábado 9 de enero", "title": "Catedral de Sal y Mina de Sal de Nemocón", "plan": [["7:30 a. m.", "TransMilenio desde la estación Calle 100 hasta el Portal Norte ($3.550), o app si llueve."], ["8:15 a. m.", "Bus intermunicipal a Zipaquirá (1 h 15 min)."], ["9:30 a. m.", "Catedral de Sal: templo subterráneo a 180 m, con mapping de luces (abre a las 9:00 a. m.)."], ["1:00 p. m.", "Almuerzo en Zipaquirá."], ["2:30 p. m.", "Bus o app a Nemocón (30 min)."], ["3:00 p. m.", "Mina de Sal de Nemocón: espejos de agua salada, el corazón de sal y escenarios de «Los 33» (cierra a las 5:00 p. m.)."], ["5:30 p. m.", "Bus directo Nemocón → Bogotá y app al Airbnb."]], "ruta": "Airbnb → estación Calle 100: corto trayecto en app o a pie de día · TransMilenio hasta el Portal Norte · regreso de noche en app desde el Portal Norte o la Terminal del Norte.", "seg": "Sábado con mucha gente en el Portal Norte: maleta adelante.", "links": [["Catedral de Sal", "https://catedraldesal.gov.co/"], ["Mina de Sal de Nemocón", "https://www.minadesal.com/"], ["Ver fotos", "https://www.google.com/search?tbm=isch&q=Mina+de+Sal+de+Nemoc%C3%B3n+espejo+de+agua"]], "maps": [["Estación Calle 100", "Estación TransMilenio Calle 100, Bogotá"], ["Catedral de Sal", "Catedral de Sal, Zipaquirá"], ["Mina de Sal de Nemocón", "Mina de Sal de Nemocón"]], "costos": [["Catedral de Sal, pasaporte básico (estimado 2026)", 80000, "Entradas y tours"], ["Mina de Sal de Nemocón (estimado 2026)", 45000, "Entradas y tours"], ["Buses Portal Norte–Zipaquirá–Nemocón–Bogotá", 27000, "Transporte"], ["TransMilenio de ida + app de regreso (compartida)", 16000, "Transporte"], ["Desayuno (mercado)", 15000, "Comidas"], ["Almuerzo (menú del día)", 25000, "Comidas"], ["Cena", 25000, "Comidas"]], "bring": ["Tarjeta TuLlave con saldo", "Chaqueta", "Documento de identidad"], "wx": ["zipa"]}, {"n": 13, "iso": "2027-01-10", "wd": "Dom", "dn": "10", "city": "Bogotá", "date": "Domingo 10 de enero", "title": "Monserrate y parque de diversiones", "plan": [["8:00 a. m.", "App a la estación del teleférico y funicular de Monserrate (25 min)."], ["8:30 a. m.", "Subida, santuario y la vista más completa de la ciudad."], ["11:30 a. m.", "Bajada y app a Salitre Mágico (25 min)."], ["12:30 p. m.", "Almuerzo y tarde en Salitre Mágico: montañas rusas y la rueda de la fortuna. Pasaporte comprado en línea."], ["6:30 p. m.", "App de regreso y cena cerca del Airbnb."]], "ruta": "Airbnb → Monserrate: unos 9 km por la Circunvalar · Monserrate → Salitre Mágico (Calle 63 con Carrera 60): unos 8 km · Salitre → Airbnb: unos 7 km.", "seg": "Subir y bajar de Monserrate en teleférico o funicular, no por el sendero.", "links": [["Cerro de Monserrate", "https://www.monserrate.co/"], ["Salitre Mágico", "https://es.wikipedia.org/wiki/Salitre_M%C3%A1gico"], ["Ver fotos", "https://www.google.com/search?tbm=isch&q=Monserrate+Bogot%C3%A1+vista"]], "maps": [["Monserrate", "Estación teleférico Monserrate, Bogotá"], ["Salitre Mágico", "Salitre Mágico, Bogotá"]], "costos": [["Monserrate, teleférico o funicular ida y regreso", 35000, "Entradas y tours"], ["Salitre Mágico, pasaporte Nitro en línea (estimado)", 60000, "Entradas y tours"], ["Apps: 3 trayectos (compartidos)", 33000, "Transporte"], ["Desayuno (mercado)", 15000, "Comidas"], ["Almuerzo", 30000, "Comidas"], ["Cena", 30000, "Comidas"]], "bring": ["Chaqueta para Monserrate", "Pasaporte de Salitre Mágico comprado"], "wx": ["bog", "mons"]}, {"n": 14, "iso": "2027-01-11", "wd": "Lun", "dn": "11", "city": "Bogotá", "date": "Lunes 11 de enero (festivo)", "title": "Laguna de Guatavita", "plan": [["6:45 a. m.", "TransMilenio desde la estación Calle 100 hasta el Portal Norte ($3.550)."], ["7:30 a. m.", "Bus a Guatavita (1 h 30 min)."], ["9:00 a. m.", "Traslado del pueblo a la laguna (16 km)."], ["9:30 a. m.", "Recorrido guiado por el páramo y miradores sobre la laguna sagrada de El Dorado. Hay cupo de 700 visitantes al día."], ["1:00 p. m.", "Almuerzo en el pueblo de Guatavita, junto al embalse de Tominé."], ["3:30 p. m.", "Bus de regreso y app al Airbnb."]], "ruta": "Airbnb → estación Calle 100 → Portal Norte en TransMilenio. En el pueblo, contratar ida y vuelta a la laguna con el mismo conductor. Regreso a Bogotá en bus y app al Airbnb.", "seg": "Festivo con mucha gente: llegar temprano y llevar abrigo, porque el páramo es frío.", "links": [["Laguna de Guatavita", "https://es.wikipedia.org/wiki/Laguna_de_Guatavita"], ["Ver fotos", "https://www.google.com/search?tbm=isch&q=Laguna+de+Guatavita"]], "maps": [["Portal Norte", "Portal Norte TransMilenio, Bogotá"], ["Laguna de Guatavita", "Laguna de Guatavita, Sesquilé"]], "costos": [["Entrada a la laguna con guía (estimado 2026)", 21000, "Entradas y tours"], ["Buses Bogotá–Guatavita ida y vuelta", 30000, "Transporte"], ["Traslado a la laguna ida y vuelta (compartido)", 35000, "Transporte"], ["TransMilenio de ida + app de regreso (compartida)", 16000, "Transporte"], ["Desayuno (mercado)", 15000, "Comidas"], ["Almuerzo", 30000, "Comidas"], ["Cena", 25000, "Comidas"]], "bring": ["Abrigo e impermeable", "Tarjeta TuLlave con saldo", "Efectivo para el pueblo"], "wx": ["guat"]}, {"n": 15, "iso": "2027-01-12", "wd": "Mar", "dn": "12", "city": "Bogotá", "date": "Martes 12 de enero", "title": "Parque Simón Bolívar y atardecer en La Calera", "plan": [["10:00 a. m.", "Paseo por el Parque Simón Bolívar, el pulmón verde de la ciudad."], ["1:00 p. m.", "Almuerzo y descanso."], ["4:00 p. m.", "App por la vía a La Calera: miradores con vista a toda Bogotá."], ["5:30 p. m.", "Atardecer y cena en un restaurante campestre viendo encenderse las luces de la ciudad."], ["8:00 p. m.", "Regreso con el mismo conductor (acordado desde la ida)."]], "ruta": "Airbnb → Parque Simón Bolívar: unos 7 km · Airbnb → miradores de la vía a La Calera: 20–30 min por la Calle 84 y la vía a La Calera.", "seg": "Elegir un restaurante establecido. En la vía es difícil conseguir carro de noche: acordar el regreso con el conductor.", "links": [["Restaurantes en La Calera", "https://www.colombia.com/gastronomia/noticias/donde-comer-en-la-calera-cerca-de-bogota-restaurantes-campestres-y-precios-591996"], ["Ver fotos", "https://www.google.com/search?tbm=isch&q=mirador+La+Calera+Bogot%C3%A1+noche"]], "maps": [["Parque Simón Bolívar", "Parque Simón Bolívar, Bogotá"], ["Vía a La Calera", "Mirador La Calera, Cundinamarca"]], "costos": [["Apps: parque ida y vuelta (compartidas)", 20000, "Transporte"], ["Carro a La Calera con espera (≈ $70.000, compartido)", 35000, "Transporte"], ["Desayuno (mercado)", 15000, "Comidas"], ["Almuerzo (menú del día)", 22000, "Comidas"], ["Cena en mirador", 50000, "Comidas"]], "bring": ["Chaqueta para el mirador", "Regreso acordado con el conductor"], "wx": ["bog", "cal"]}, {"n": 16, "iso": "2027-01-13", "wd": "Mié", "dn": "13", "city": "Bogotá", "date": "Miércoles 13 de enero", "title": "Jardín Botánico y despedida", "plan": [["9:00 a. m.", "Jardín Botánico José Celestino Mutis y su Tropicario."], ["12:30 p. m.", "Almuerzo de despedida."], ["Tarde", "Últimas compras en el Parque de la 93 o el Andino y maletas."]], "ruta": "Airbnb → Jardín Botánico (Calle 63 con Carrera 68): unos 8 km, 25 min en app.", "seg": "Organizar con tiempo el traslado al aeropuerto o la terminal.", "links": [["Jardín Botánico de Bogotá", "https://jbb.gov.co/"], ["Ver fotos", "https://www.google.com/search?tbm=isch&q=Tropicario+Jard%C3%ADn+Bot%C3%A1nico+Bogot%C3%A1"]], "maps": [["Jardín Botánico", "Jardín Botánico José Celestino Mutis, Bogotá"]], "costos": [["Entrada Jardín Botánico con Tropicario", 16000, "Entradas y tours"], ["Apps: ida y vuelta (compartidas)", 20000, "Transporte"], ["Desayuno (mercado)", 15000, "Comidas"], ["Almuerzo de despedida", 45000, "Comidas"], ["Cena con mercado en el Airbnb", 20000, "Comidas"]], "bring": ["Maletas listas", "Traslado al aeropuerto o la terminal"], "wx": ["bog"]}], "rutasIbg": [["Terminal de Transportes", "6 km", "15 min", "$8.000 – $12.000", "Terminal de Transportes de Ibagué", [6]], ["Plaza de Bolívar / centro", "6 km", "15–20 min", "$8.000 – $12.000", "Plaza de Bolívar, Ibagué, Tolima", [1]], ["Jardín Botánico San Jorge", "7 km", "20 min", "$10.000 – $14.000", "Jardín Botánico San Jorge, Ibagué", [2]], ["Museo Panóptico (Calle 10)", "6 km", "15 min", "$8.000 – $12.000", "Museo Panóptico, Ibagué", [2]], ["Parque Museo La Martinica", "8 km", "25 min", "$12.000 – $16.000", "Parque La Martinica, Ibagué", [3]], ["Miradores Tesorito / El Totumo", "6–8 km", "20 min", "$10.000 – $15.000", "Mirador Tesorito, Ibagué", [2]], ["Juntas (Cañón del Combeima)", "30 km", "1 h", "Ida y regreso ≈ $120.000", "Juntas, Ibagué, Tolima", [5]]], "rutasBog": [["Parque de la 93 / restaurantes", "200 m", "3 min a pie", "—", "Parque de la 93, Bogotá", []], ["Cine Colombia Andino", "1,5 km", "10 min", "$8.000 – $12.000", "Centro Comercial Andino, Bogotá", [9]], ["Zona G", "3 km", "10 min", "$10.000 – $14.000", "Zona G, Bogotá", []], ["Terminal Salitre", "10 km", "30–45 min", "$25.000 – $35.000", "Terminal de Transporte Salitre, Bogotá", [9]], ["Centro Comercial Mercurio (Soacha)", "25 km", "50–70 min", "$50.000 – $70.000", "Centro Comercial Mercurio, Soacha", [10]], ["La Candelaria / Chorro de Quevedo", "9 km", "30–40 min", "$20.000 – $28.000", "Chorro de Quevedo, Bogotá", [11]], ["Monserrate (estación)", "9 km", "25 min", "$20.000 – $28.000", "Estación teleférico Monserrate, Bogotá", [13]], ["Salitre Mágico / Jardín Botánico", "7–8 km", "25 min", "$16.000 – $24.000", "Salitre Mágico, Bogotá", [13]], ["Portal Norte (TransMilenio)", "10 km", "25–35 min", "$20.000 – $28.000", "Portal Norte TransMilenio, Bogotá", [14]], ["Miradores vía La Calera", "8–12 km", "20–30 min", "$18.000 – $25.000", "Mirador La Calera, Cundinamarca", [15]]], "precios": [["Pasaje TransMilenio y SITP", "$3.550", "Tarifa 2026 vigente"], ["Bus Ibagué–Bogotá", "$40.000 – $55.000", "Entre 9 y 14 dólares; sube en temporada alta"], ["Monserrate, teleférico o funicular", "$35.000", "Ida y regreso, tarifa 2026"], ["Jardín Botánico de Bogotá", "$16.000", "Tarifa 2026, nacionales"], ["Piscilago con Todo (no afiliado)", "$134.600", "Última publicada (dic. 2025); se presupuesta $150.000"], ["Catedral de Sal, pasaporte básico", "$70.000", "Tarifa 2025; sube cada 1 de enero, se presupuesta $80.000"], ["Mina de Sal de Nemocón", "$42.000", "Tarifa 2025; se presupuesta $45.000"], ["Laguna de Guatavita", "$19.500 – $21.000", "Incluye guía; confirmar con la CAR"], ["Salitre Mágico, pasaporte Nitro", "$59.900 – $84.900", "En línea es más barato que en taquilla"], ["Menú del día en Bogotá", "$17.500 – $26.000", "Promedio 2026; más caro en zonas comerciales"], ["Museo Panóptico (Ibagué)", "Gratis", "Martes a domingo, 2:00–5:00 p. m."]], "ahorro": ["Desayunos y algunas cenas con mercado en el Airbnb.", "Almuerzo con menú del día (corrientazo) en lugar de restaurante a la carta.", "TransMilenio de día para salir de Bogotá (Portal Norte), app solo de noche.", "Pasaporte de Salitre Mágico y boletas de cine compradas en línea.", "Tours de Ibagué con operadores locales y carros por app acordando el regreso.", "Atardeceres en miradores: la vista es gratis; la cena puede ser sencilla."], "seg": [["car", "Transporte", "Uber, DiDi, Cabify o inDrive, compartiendo el viaje en tiempo real. Buses solo desde terminales oficiales y por carretera de día."], ["city", "Zonas", "Las dos bases son tranquilas. La Candelaria y Monserrate se visitan de día; al caer la tarde, salir del centro. Monserrate en teleférico o funicular."], ["phone", "Pertenencias", "Celular guardado en la calle y en TransMilenio, maleta adelante. Cajeros solo dentro de centros comerciales."], ["cup", "Bebidas", "No recibir bebidas ni comida de desconocidos y no perder de vista el vaso: en Bogotá hay robos con escopolamina."], ["compass", "Tours", "Combeima y cascada La Plata solo con operadores con Registro Nacional de Turismo (RNT)."], ["cal", "Horarios", "El lunes 11 es festivo: abre Guatavita, pero el martes 12 cierran Guatavita, el Jardín Botánico y el Planetario."], ["cloud", "Clima y altura", "Ibagué templado; Honda y Piscilago calientes. Bogotá (2.600 m) y Guatavita frías y lluviosas: chaqueta e impermeable."]], "check": [["Documentos", ["Documento de identidad", "Direcciones de los Airbnb guardadas", "Apps de transporte instaladas"]], ["Reservas", ["Cena del 31 de diciembre", "Tour cascada La Plata (4 ene)", "Boletas de cine (6 ene)", "Piscilago con Todo (7 ene)", "Pasaporte Salitre Mágico en línea (10 ene)"]], ["Maleta", ["Vestido de baño y toalla", "Chaqueta impermeable", "Zapatos para caminar", "Bloqueador solar y gorra", "Cargador y batería portátil", "Efectivo para pueblos y buses"]]], "places": {"ibg": ["Ibagué", 4.4389, -75.2322, [27, 18, 50]], "comb": ["Juntas · Cañón del Combeima", 4.556, -75.322, [20, 11, 60]], "plata": ["Pastales · Cascada La Plata", 4.529, -75.293, [22, 13, 60]], "honda": ["Honda", 5.2047, -74.7356, [34, 23, 35]], "pis": ["Piscilago · Nilo", 4.306, -74.619, [33, 22, 35]], "bog": ["Bogotá", 4.676, -74.048, [20, 8, 35]], "zipa": ["Zipaquirá · Nemocón", 5.022, -73.996, [19, 6, 30]], "mons": ["Cerro de Monserrate", 4.6058, -74.056, [14, 6, 40]], "guat": ["Laguna de Guatavita", 4.978, -73.777, [17, 5, 35]], "cal": ["La Calera", 4.72, -73.969, [17, 6, 35]]}};
+const VIEWS = [["viaje","Viaje","cal"],["clima","Clima","cloud"],["rutas","Rutas","map"],["gastos","Gastos","wallet"],["seguridad","Seguridad","shield"],["lista","Lista","check"]];
+const COL = {"Ibagué":"var(--ibg)","Piscilago":"var(--pis)","Bogotá":"var(--bog)"};
+const DEF_ORIGIN = {ibg:"Barrio Los Parrales, Ibagué, Tolima", bog:"Parque de la 93, Bogotá"};
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = s => document.querySelector(s);
+const store = {get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+               set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const icon = (id,cls="ic") => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const anim = (el,kf,o) => { if(reduce||!el.animate) return; el.animate(kf,Object.assign({duration:280,easing:"cubic-bezier(.22,.8,.24,1)"},o)); };
+
+let cur = store.get("cur","COP"); if(cur!=="COP"&&cur!=="CLP") cur="COP";
+let view = "viaje"; let dayIdx = 0;
+
+const fmt = cop => {
+  if(!cop) return "Gratis";
+  if(cur==="CLP"){ let v=cop*D.rate; v = v>=100000?Math.round(v/1000)*1000:Math.round(v/100)*100; return "$"+v.toLocaleString("es-CL")+" CLP"; }
+  return "$"+Math.round(cop).toLocaleString("es-CO");
+};
+const dayTotal = d => d.costos.reduce((a,c)=>a+c[1],0);
+const SUB = D.days.reduce((a,d)=>a+dayTotal(d),0), TOTAL = SUB*(1+D.imprev);
+const todayISO = (()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`})();
+const originKey = city => city==="Ibagué"?"ibg":"bog";
+const origin = city => store.get("origin-"+originKey(city), DEF_ORIGIN[originKey(city)]);
+let rFrom = store.get("rFrom","home"); if(rFrom!=="me"&&rFrom!=="home") rFrom="home";
+let rMode = store.get("rMode","driving"); if(!["driving","transit","walking"].includes(rMode)) rMode="driving";
+let rCity = "ibg", rQuery = "";
+function maps(o,dest,way,mode){
+  const p = new URLSearchParams({api:"1",destination:dest,travelmode:mode||rMode});
+  if(o) p.set("origin",o);
+  if(way&&way.length && (mode||rMode)!=="transit") p.set("waypoints",way.join("|"));
+  return "https://www.google.com/maps/dir/?"+p.toString();
+}
+const cityOfDay = d => d.city==="Ibagué"?"ibg":"bog";
+const startOrigin = k => rFrom==="me" ? "" : store.get("origin-"+k, DEF_ORIGIN[k]);
+const startLabel = () => rFrom==="me" ? "Tu ubicación actual" : "Su Airbnb";
+const MODE_TXT = {driving:"en carro por app",transit:"en bus o TransMilenio",walking:"a pie"};
+/* ---------- checklists del día ---------- */
+const STATE = {done:store.get("done",{}), bring:store.get("bring",{})};
+const isOn = (k,i,j) => !!STATE[k][`d${i}-${j}`];
+function toggle(k,i,j){ const id=`d${i}-${j}`; STATE[k][id]=!STATE[k][id]; if(!STATE[k][id]) delete STATE[k][id]; store.set(k,STATE[k]); return !!STATE[k][id]; }
+const planDone = i => D.days[i].plan.filter((_,j)=>isOn("done",i,j)).length;
+const bringDone = i => D.days[i].bring.filter((_,j)=>isOn("bring",i,j)).length;
+function checkRow(k,i,j,t){ const on=isOn(k,i,j);
+  return `<label class="item${on?" on":""}"><input type="checkbox" data-k="${k}" data-i="${i}" data-j="${j}" ${on?"checked":""}><span class="box">${icon("tick")}</span><span class="txt">${esc(t)}</span></label>`; }
+function bringCard(d){ const i=d.n-1, n=bringDone(i);
+  return `<div class="sec"><div class="secHd"><div class="ttl"><span class="secIco" style="--k:var(--ibg)">${icon("bag")}</span><div><b>Antes de salir</b><small>Lo que no se les puede olvidar hoy</small></div></div>
+    <span class="count${n===d.bring.length?" full":""}" data-bcount="${i}">${n}/${d.bring.length}</span></div>
+    <div class="items">${d.bring.map((t,j)=>checkRow("bring",i,j,t)).join("")}</div></div>`; }
+function parseRuta(txt){
+  const legs=[], notes=[];
+  txt.split(" · ").forEach(chunk=>{
+    const sents = chunk.split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÑ¿])/);
+    sents.forEach((snt,ix)=>{
+      snt = snt.trim().replace(/\.$/,"");
+      const m = snt.match(/^([^:]*?(?:→|↔)[^:]*?)(?::\s*(.+))?$/);
+      if(m && /^[^.]{0,90}$/.test(m[1])){
+        const parts = m[1].split(/\s*(→|↔)\s*/).filter(x=>x!=="→");
+        const two = parts.includes("↔"); const nodes = parts.filter(x=>x!=="↔");
+        legs.push({nodes, two, detail:(m[2]||"").replace(/\.$/,"")});
+      } else if(legs.length && ix>0 && !notes.length && sents.length>1 && false){ }
+      else notes.push(snt);
+    });
+  });
+  return {legs, notes};
+}
+const hiNum = t => esc(t).replace(/(\d+(?:[.,]\d+)?(?:\s?[–-]\s?\d+)?\s?(?:km|min|h|m)\b)/g,"<b>$1</b>");
+function howTo(d){
+  const {legs,notes} = parseRuta(d.ruta);
+  const L = legs.map((l,k)=>`<li class="leg"><span class="num">${k+1}</span><div><div class="path">${l.nodes.map((n,x)=>`${x?icon(l.two?"route":"arrow"):""}<span class="${x===0&&l.nodes.length>1?"from":""}">${esc(n.charAt(0).toUpperCase()+n.slice(1))}</span>`).join("")}</div>${l.detail?`<p>${hiNum(l.detail.charAt(0).toUpperCase()+l.detail.slice(1))}.</p>`:""}</div></li>`).join("");
+  const N = notes.map(n=>`<li class="note">${icon("info")}<span>${hiNum(n)}.</span></li>`).join("");
+  return `<div class="sec"><div class="secHd"><div class="ttl"><span class="secIco" style="--k:var(--bog)">${icon("map")}</span><div><b>Cómo llegar</b><small>${legs.length?legs.length+(legs.length>1?" trayectos":" trayecto"):"Indicaciones"} · Uber, DiDi, Cabify o inDrive</small></div></div></div>
+    <ul class="legs">${L}${N}</ul>
+    <div class="safeBox"><span class="secIco">${icon("safe")}</span><div><b>Seguridad</b><span>${esc(d.seg)}</span></div></div></div>`;
+}
+function syncDayCounts(i){
+  const d=D.days[i], p=planDone(i), b=bringDone(i);
+  const pc=$("#planCount"); if(pc){ pc.textContent=`${p}/${d.plan.length}`; pc.classList.toggle("full",p===d.plan.length); }
+  const q=$("#qDone"); if(q) q.textContent=`${p} de ${d.plan.length}`;
+  document.querySelectorAll(`[data-bcount="${i}"]`).forEach(el=>{ el.textContent=`${b}/${d.bring.length}`; el.classList.toggle("full",b===d.bring.length); });
+}
+function routeCard(d){
+  const k = cityOfDay(d), o = startOrigin(k), st = d.maps;
+  if(!st.length) return "";
+  const steps = `<li class="step start"><span class="n">${icon(rFrom==="me"?"loc":"home")}</span><div><b>${startLabel()}</b><small>Punto de partida</small></div><span></span></li>` +
+    st.map((m,i)=>`<li class="step"><span class="n">${i+1}</span><div><b>${esc(m[0])}</b><small>${i?"desde la parada "+i:"primera parada"}</small></div>
+      <a class="go" target="_blank" rel="noopener" href="${esc(maps(i?st[i-1][1]:o,m[1]))}" aria-label="Cómo llegar a ${esc(m[0])}">Ir ${icon("ext")}</a></li>`).join("");
+  const full = st.length>1 && rMode!=="transit"
+    ? `<a class="btn primary" target="_blank" rel="noopener" href="${esc(maps(o,st[st.length-1][1],st.slice(0,-1).map(x=>x[1])))}">${icon("route")}Ruta completa</a>` : "";
+  return `<div class="routeCard"><div class="hd"><span class="label">Ruta del día · ${MODE_TXT[rMode]}</span>
+      <button class="go" data-go="rutas">Cambiar ${icon("right")}</button></div>
+    <ul class="steps">${steps}</ul>${full?`<div class="ft">${full}</div>`:""}</div>`;
+}
+
+/* ---------- navegación ---------- */
+function buildNav(){
+  $("#botNav").innerHTML = VIEWS.map(([k,t,i])=>`<button data-view="${k}">${icon(i)}<span>${t}</span></button>`).join("");
+  $("#deskNav").innerHTML = VIEWS.map(([k,t])=>`<button data-view="${k}">${t}</button>`).join("");
+  document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.view)));
+}
+function go(v, opts={}){
+  if(!VIEWS.some(x=>x[0]===v)) v="viaje";
+  const changed = v!==view; view=v;
+  document.querySelectorAll("[data-view]").forEach(b=>{ if(b.dataset.view===v) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+  VIEWS.forEach(([k])=>{ $("#v-"+k).hidden = k!==v; });
+  if(v==="gastos") requestAnimationFrame(()=>requestAnimationFrame(fillBars));
+  if(v==="rutas"){ if(changed) setCity(cityOfDay(D.days[dayIdx])); renderRutas(); }
+  if(v==="clima"){ renderWx(); if(changed) loadWx(false); }
+  if(v==="lista" && changed) buildChecklist();
+  if(changed && !opts.silent){ window.scrollTo({top:0,behavior:"auto"}); anim($("#v-"+v),[{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}]); }
+  setHash();
+}
+function setHash(){ const h = view==="viaje" ? `#viaje-${dayIdx+1}` : `#${view}`; try{history.replaceState(null,"",h)}catch(e){} }
+
+/* ---------- moneda ---------- */
+function syncCur(){
+  const btns=[...document.querySelectorAll("#curCtl button")], th=$("#curCtl .thumb");
+  btns.forEach(b=>b.setAttribute("aria-pressed", b.dataset.cur===cur));
+  const a = btns.find(b=>b.dataset.cur===cur); th.style.width=a.offsetWidth+"px"; th.style.transform=`translateX(${a.offsetLeft-3}px)`;
+}
+
+/* ---------- viaje ---------- */
+function buildStrip(){
+  let h="", last="";
+  D.days.forEach((d,i)=>{
+    const sec = d.city==="Ibagué"?"Ibagué":"Bogotá";
+    if(sec!==last){ h+=`<span class="sep">${sec}</span>`; last=sec; }
+    h+=`<button class="dbtn${d.iso===todayISO?" is-today":""}" role="tab" data-i="${i}" aria-label="Día ${d.n}, ${esc(d.date)}"><small>${d.wd}</small><b>${d.dn}</b><span class="dot" style="background:${COL[d.city]}"></span></button>`;
+  });
+  $("#strip").innerHTML=h;
+  $("#strip").addEventListener("click",e=>{const b=e.target.closest(".dbtn"); if(b) showDay(+b.dataset.i);});
+}
+function centerStrip(smooth){
+  const s=$("#strip"), b=s.querySelector(`.dbtn[data-i="${dayIdx}"]`); if(!b) return;
+  const left = b.offsetLeft - (s.clientWidth - b.offsetWidth)/2;
+  s.scrollTo({left:Math.max(0,left), behavior: smooth&&!reduce?"smooth":"auto"});
+}
+let costsOpen = store.get("costsOpen", false);
+function dayHTML(d){
+  const c = COL[d.city];
+  return `<div style="--c:${c}">
+    <div class="dayHead">
+      <div class="meta"><span class="pill"><span class="dot" style="background:${c}"></span>Día ${d.n} · ${d.city}</span>
+        <h2>${esc(d.title)}</h2><div class="date">${esc(d.date)}</div></div>
+      <div class="navArrows">
+        <button class="arrow" data-step="-1" aria-label="Día anterior" ${dayIdx===0?"disabled":""}>${icon("left")}</button>
+        <button class="arrow" data-step="1" aria-label="Día siguiente" ${dayIdx===D.days.length-1?"disabled":""}>${icon("right")}</button>
+      </div>
+    </div>
+    <div class="quick">
+      <div class="q"><b>${fmt(dayTotal(d))}</b><span>gasto del día</span></div>
+      <div class="q click" data-go="clima" role="button" tabindex="0" aria-label="Ver clima del día">${wxQuick(d)}</div>
+      <div class="q"><b id="qDone">${planDone(dayIdx)} de ${d.plan.length}</b><span>del plan hecho</span></div>
+    </div>
+    <div class="sec" style="margin-top:0">
+      <div class="secHd"><div class="ttl"><span class="secIco" style="--k:var(--c)">${icon("cal")}</span><div><b>Plan del día</b><small>Toca una actividad para marcarla como hecha</small></div></div>
+        <span class="count${planDone(dayIdx)===d.plan.length?" full":""}" id="planCount">${planDone(dayIdx)}/${d.plan.length}</span></div>
+      <ul class="tl">${d.plan.map((p,j)=>`<li class="${isOn("done",dayIdx,j)?"done":""}" data-plan="${j}" role="checkbox" tabindex="0" aria-checked="${isOn("done",dayIdx,j)}"><time>${esc(p[0])}</time><span>${esc(p[1])}</span></li>`).join("")}</ul>
+    </div>
+    ${howTo(d)}
+    ${bringCard(d)}
+    ${routeCard(d)}
+    <div class="acc" data-open="${costsOpen}">
+      <button aria-expanded="${costsOpen}"><span><b>Gasto del día</b><br><small style="color:var(--muted)">${d.costos.length} conceptos · ${fmt(dayTotal(d))}</small></span>${icon("chev","ic chev")}</button>
+      <div class="body"><div>${d.costos.map(x=>`<div class="costRow"><span>${esc(x[0])}</span><span>${fmt(x[1])}</span></div>`).join("")}
+        <div class="costRow total"><span>Total del día</span><span>${fmt(dayTotal(d))}</span></div></div></div>
+    </div>
+    <div class="links">${d.links.map(l=>`<a target="_blank" rel="noopener" href="${esc(l[1])}">${esc(l[0])} ↗</a>`).join("")}</div>
+  </div>`;
+}
+function showDay(i, dir){
+  i = Math.max(0, Math.min(D.days.length-1, i));
+  const d0 = dayIdx; dayIdx = i; if(dir===undefined) dir = i>d0?1:(i<d0?-1:0);
+  const p = $("#dayPanel"); p.innerHTML = dayHTML(D.days[i]);
+  document.querySelectorAll(".dbtn").forEach(b=>b.setAttribute("aria-current", +b.dataset.i===i));
+  centerStrip(true);
+  if(dir) anim(p,[{opacity:0,transform:`translateX(${dir*22}px)`},{opacity:1,transform:"none"}]);
+  setHash();
+}
+function bindPanel(){
+  const p=$("#dayPanel");
+  p.addEventListener("click",e=>{
+    const a=e.target.closest(".arrow"); if(a&&!a.disabled){ showDay(dayIdx+ +a.dataset.step); return; }
+    const g=e.target.closest("[data-go]"); if(g){ go(g.dataset.go); return; }
+    const li=e.target.closest("li[data-plan]"); if(li){ planToggle(li); return; }
+    const t=e.target.closest(".acc>button"); if(t){ const acc=t.parentElement; costsOpen = acc.dataset.open!=="true"; acc.dataset.open=costsOpen; t.setAttribute("aria-expanded",costsOpen); store.set("costsOpen",costsOpen); }
+  });
+  let sx=0, sy=0, t0=0, tracking=false;
+  p.addEventListener("change",e=>{ const i=e.target; if(!i.matches("input[data-k]")) return; onCheck(i); });
+  p.addEventListener("keydown",e=>{ const li=e.target.closest("li[data-plan]"); if(li&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); planToggle(li); return; }
+    const g=e.target.closest(".q[data-go]"); if(g&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); go(g.dataset.go); } });
+  p.addEventListener("touchstart",e=>{ const t=e.touches[0]; sx=t.clientX; sy=t.clientY; t0=Date.now(); tracking=true; },{passive:true});
+  p.addEventListener("touchend",e=>{
+    if(!tracking) return; tracking=false; const t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy;
+    if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.6 && Date.now()-t0<700){ const n=dayIdx+(dx<0?1:-1); if(n>=0&&n<D.days.length) showDay(n); }
+  },{passive:true});
+  document.addEventListener("keydown",e=>{
+    if(view!=="viaje"||e.target.matches("input,textarea")) return;
+    if(e.key==="ArrowRight") showDay(dayIdx+1); if(e.key==="ArrowLeft") showDay(dayIdx-1);
+  });
+}
+function status(){
+  const start=new Date(2026,11,29), end=new Date(2027,0,13), now=new Date(); now.setHours(0,0,0,0);
+  const ms=864e5; let s;
+  if(now<start){ const n=Math.round((start-now)/ms); s = n===1?"¡Mañana empieza el viaje!":`Faltan ${n} días para el viaje`; }
+  else if(now<=end){ s=`Hoy es el día ${Math.round((now-start)/ms)+1} de 16`; }
+  else s="Viaje terminado. ¡Esperamos que haya sido increíble!";
+  $("#status").textContent=s;
+}
+
+/* ---------- rutas ---------- */
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("show"),2200); }
+function setCity(k){ rCity=k; const t=$("#rCity"); t.dataset.sel = k==="bog"?"1":"0"; t.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===k)); }
+function renderRutas(){
+  $("#rFrom").querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===rFrom));
+  $("#rMode").querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===rMode));
+  $("#originBox").classList.toggle("open", rFrom==="home");
+  if(document.activeElement!==$("#originInput")) $("#originInput").value = store.get("origin-"+rCity, DEF_ORIGIN[rCity]);
+  // ruta del día seleccionado (si es de esta ciudad) o el primero de la ciudad
+  let di = cityOfDay(D.days[dayIdx])===rCity ? dayIdx : D.days.findIndex(d=>cityOfDay(d)===rCity);
+  const d = D.days[di];
+  $("#rDay").innerHTML = `<div style="--c:${COL[d.city]}">${routeCard(d).replace('<span class="label">Ruta del día','<span class="label">Día '+d.n+' · '+esc(d.wd)+' '+d.dn).replace(/<button class="go" data-go="rutas">[\s\S]*?<\/button>/,`<button class="go" data-day="${di}">Ver plan ${icon("right")}</button>`)}</div>`;
+  const list = (rCity==="ibg"?D.rutasIbg:D.rutasBog), q = rQuery.trim().toLowerCase(), o = startOrigin(rCity);
+  const items = list.filter(r=>!q || (r[0]+" "+r[4]).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").includes(q.normalize("NFD").replace(/[̀-ͯ]/g,"")));
+  $("#rList").innerHTML = items.length ? items.map(r=>`<div class="dcard"><div class="top2"><b>${esc(r[0])}</b>${r[3]==="—"?"":`<span class="price">${esc(r[3])}</span>`}</div>
+    <div class="dmeta"><span>${esc(r[1])}</span><span>${esc(r[2])}</span>${r[5].length?`<span class="day">Día ${r[5].join(", ")}</span>`:""}</div>
+    <div class="acts"><a class="btn primary" target="_blank" rel="noopener" href="${esc(maps(o,r[4]))}">${icon("route")}Ver ruta</a>
+      <button class="btn ghost" data-copy="${esc(r[4])}">${icon("copy")}Copiar</button></div></div>`).join("")
+    : `<div class="empty">No hay destinos con «${esc(rQuery)}».</div>`;
+}
+function bindRutas(){
+  $("#rCity").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b||b.dataset.c===rCity) return; setCity(b.dataset.c); rQuery=""; $("#rSearch").value=""; renderRutas(); anim($("#rList"),[{opacity:0},{opacity:1}]); });
+  $("#rFrom").addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b) return; rFrom=b.dataset.f; store.set("rFrom",rFrom); renderRutas(); showDay(dayIdx,0); });
+  $("#rMode").addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b) return; rMode=b.dataset.m; store.set("rMode",rMode); renderRutas(); showDay(dayIdx,0); });
+  $("#rSearch").addEventListener("input",e=>{ rQuery=e.target.value; renderRutas(); });
+  const save=()=>{ const v=$("#originInput").value.trim(); store.set("origin-"+rCity, v||DEF_ORIGIN[rCity]); $("#originInput").blur(); renderRutas(); showDay(dayIdx,0); toast("Punto de partida guardado"); };
+  $("#originSave").addEventListener("click",save);
+  $("#originInput").addEventListener("keydown",e=>{ if(e.key==="Enter") save(); });
+  $("#v-rutas").addEventListener("click",async e=>{
+    const dd=e.target.closest("[data-day]"); if(dd){ go("viaje"); showDay(+dd.dataset.day); return; }
+    const c=e.target.closest("[data-copy]"); if(!c) return; const t=c.dataset.copy;
+    try{ await navigator.clipboard.writeText(t); }catch(err){ const ta=document.createElement("textarea"); ta.value=t; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy")}catch(_){} ta.remove(); }
+    toast("Destino copiado: pégalo en Uber, DiDi o inDrive");
+  });
+}
+
+/* ---------- clima ---------- */
+let WX = store.get("wx3", null); // {t, data:{key:{iso:[code,max,min,rain,uv]}}}
+let wxState = "idle";
+const WXKEYS = Object.keys(D.places);
+function wxIcon(code, rain){
+  if(code==null){ return rain>=55?"rain":rain>=40?"shower":"psun"; }
+  if(code===0) return "sun"; if(code<=2) return "psun"; if(code===3) return "cloudy"; if(code===45||code===48) return "fog";
+  if(code>=95) return "storm"; if((code>=80&&code<=82)) return "shower"; if(code>=51) return "rain"; return "cloudy";
+}
+const WXTXT = {sun:"Soleado",psun:"Parcialmente nublado",cloudy:"Nublado",fog:"Neblina",rain:"Lluvia",shower:"Chubascos",storm:"Tormenta"};
+function wxFor(d, k){
+  k = k || d.wx[0]; const pl = D.places[k];
+  const live = WX && WX.data && WX.data[k] && WX.data[k][d.iso];
+  if(live) return {live:true, place:pl[0], ic:wxIcon(live[0],live[3]), max:Math.round(live[1]), min:Math.round(live[2]), rain:live[3]??0, uv:live[4]};
+  const n = pl[3]; return {live:false, place:pl[0], ic:wxIcon(null,n[2]), max:n[0], min:n[1], rain:n[2], uv:null};
+}
+function wear(w){
+  const t=[];
+  if(w.min<=9) t.push("Chaqueta abrigada"); else if(w.min<=15) t.push("Chaqueta ligera");
+  if(w.max>=29) t.push("Ropa fresca");
+  if(w.rain>=40) t.push("Impermeable");
+  if(w.ic==="sun"||w.ic==="psun"||(w.uv!=null&&w.uv>=6)||w.max>=26) t.push("Bloqueador");
+  return t;
+}
+function wxQuick(d){ const w=wxFor(d); return `<div class="wxq"><svg class="wxi" aria-hidden="true"><use href="#i-${w.ic}"/></svg><b style="white-space:nowrap">${w.max}°/${w.min}°</b></div><span>clima · ver</span>`; }
+function renderWx(){
+  const live = WX && WX.data && D.days.some(d=>d.wx.some(k=>WX.data[k]&&WX.data[k][d.iso]));
+  const badge=$("#wxBadge"); badge.classList.toggle("live",!!live);
+  badge.querySelector("span").textContent = wxState==="loading" ? "Actualizando…" : live ? "Pronóstico en vivo" : "Promedio histórico";
+  const start=new Date(2026,11,29), avail=new Date(start.getTime()-15*864e5);
+  const upd = WX&&WX.t ? new Date(WX.t).toLocaleString("es-CO",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}) : null;
+  const inWin = new Date() >= new Date(start.getTime()-16*864e5) && new Date() <= new Date(2027,0,14);
+  $("#wxRefresh").hidden = !inWin;
+  $("#wxNote").textContent = live
+    ? `Actualizado ${upd}. Los días aún lejanos muestran el promedio histórico.`
+    : (wxState==="error" ? "No se pudo conectar para el pronóstico; se muestra el promedio histórico. Intenten de nuevo con internet." :
+       `El pronóstico en vivo se activa desde el ${avail.toLocaleDateString("es-CO",{day:"numeric",month:"long"})}, 16 días antes del viaje. Mientras tanto ven el clima típico de cada lugar.`);
+  const lo=0, hi=36, pct=v=>Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100));
+  $("#wxList").innerHTML = D.days.map((d,i)=>{ const w=wxFor(d); const ex=d.wx.slice(1).map(k=>{const x=wxFor(d,k);return `${x.place}: ${x.max}° / ${x.min}°`}).join(" · ");
+    const tags = [`${WXTXT[w.ic]}`, ...wear(w)].map((t,j)=>`<span>${esc(t)}</span>`).join("") + `<span class="rain">Lluvia ${w.rain}%</span>`;
+    return `<div class="wx${i===dayIdx?" sel":""}" data-i="${i}" role="button" tabindex="0" aria-label="Día ${d.n}: ${esc(w.place)}, máxima ${w.max} grados, mínima ${w.min}">
+      <div class="d"><small>${d.wd}</small><b>${d.dn}</b></div>
+      <div class="ico"><svg class="wxi" aria-hidden="true"><use href="#i-${w.ic}"/></svg></div>
+      <div style="min-width:0"><div class="place">${esc(w.place)} <em>· ${w.live?"pronóstico":"promedio"}</em></div>
+        <div class="rangeRow"><span>${w.min}°</span><div class="range"><i style="left:${pct(w.min)}%;right:${100-pct(w.max)}%"></i></div><span>${w.max}°</span></div>
+        <div class="tags">${tags}</div>${ex?`<div class="extra" style="margin-top:6px">También: ${esc(ex)}</div>`:""}</div></div>`; }).join("");
+}
+async function loadWx(force){
+  const now=new Date(), start=new Date(2026,11,29), end=new Date(2027,0,14);
+  if(now < new Date(start.getTime()-16*864e5) || now > end){ renderWx(); return; }
+  if(!force && WX && Date.now()-WX.t < 3*3600e3) return;
+  if(wxState==="loading") return; wxState="loading"; renderWx();
+  try{
+    const lat=WXKEYS.map(k=>D.places[k][1]).join(","), lon=WXKEYS.map(k=>D.places[k][2]).join(",");
+    const url=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max&timezone=America%2FBogota&forecast_days=16`;
+    const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),9000);
+    const r=await fetch(url,{signal:ctl.signal}); clearTimeout(to); if(!r.ok) throw new Error(r.status);
+    let j=await r.json(); if(!Array.isArray(j)) j=[j];
+    const data={}; WXKEYS.forEach((k,ix)=>{ const dd=j[ix]&&j[ix].daily; if(!dd) return; data[k]={};
+      dd.time.forEach((t,n)=>data[k][t]=[dd.weather_code[n],dd.temperature_2m_max[n],dd.temperature_2m_min[n],dd.precipitation_probability_max[n],dd.uv_index_max?dd.uv_index_max[n]:null]); });
+    WX={t:Date.now(),data}; store.set("wx3",WX); wxState="ok";
+  }catch(e){ wxState="error"; }
+  renderWx(); showDay(dayIdx,0);
+}
+function bindWx(){
+  $("#wxRefresh").addEventListener("click",()=>{ loadWx(true); if(wxState!=="loading"){ renderWx(); toast("Clima al día"); } });
+  const open=el=>{ go("viaje"); showDay(+el.dataset.i); };
+  $("#wxList").addEventListener("click",e=>{ const r=e.target.closest(".wx"); if(r) open(r); });
+  $("#wxList").addEventListener("keydown",e=>{ const r=e.target.closest(".wx"); if(r&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); open(r); } });
+}
+
+/* ---------- presupuesto ---------- */
+function buildBudget(){
+  const cats={}; D.days.forEach(d=>d.costos.forEach(c=>cats[c[2]]=(cats[c[2]]||0)+c[1]));
+  const colors={"Entradas y tours":"var(--accent)","Transporte":"var(--bog)","Comidas":"var(--ibg)","Extras":"var(--pis)"};
+  $("#bTotal").textContent = fmt(TOTAL);
+  $("#bAlt").textContent = (cur==="COP"?"≈ ":"")+(cur==="COP"?(()=>{const c=cur;cur="CLP";const s=fmt(TOTAL);cur=c;return s})():(()=>{const c=cur;cur="COP";const s=fmt(TOTAL)+" COP";cur=c;return s})());
+  $("#bars").innerHTML = ["Entradas y tours","Transporte","Comidas","Extras"].filter(k=>cats[k]).map(k=>{
+    const pct=Math.round(cats[k]/SUB*100);
+    return `<div class="bar" style="--c:${colors[k]}"><div class="t"><span>${k} · ${pct} %</span><span>${fmt(cats[k])}</span></div><div class="track"><i data-w="${pct}"></i></div></div>`;
+  }).join("") + `<div class="bar"><div class="t"><span>Imprevistos (10 %)</span><span>${fmt(SUB*D.imprev)}</span></div></div>`;
+  $("#tramos").innerHTML = ["Ibagué","Piscilago","Bogotá"].map(c=>{const ds=D.days.filter(d=>d.city===c);
+    return `<div class="kv"><span><span class="dot" style="display:inline-block;background:${COL[c]};margin-right:8px"></span>${c} · ${ds.length} ${ds.length>1?"días":"día"}</span><span>${fmt(ds.reduce((a,d)=>a+dayTotal(d),0))}</span></div>`}).join("");
+  $("#ahorro").innerHTML = D.ahorro.map(a=>`<div class="tip">${icon("ok")}<span>${esc(a)}</span></div>`).join("");
+  $("#refs").innerHTML = D.precios.map(p=>`<div class="ref"><span>${esc(p[0])}</span><b>${esc(p[1])}</b><small>${esc(p[2])}</small></div>`).join("");
+  $("#heroTotal").textContent = cur==="CLP" ? "$"+Math.round(TOTAL*D.rate/1000)+" mil" : "$"+(TOTAL/1e6).toFixed(2).replace(".",",")+" M";
+  if(view==="gastos") requestAnimationFrame(fillBars);
+}
+function fillBars(){ document.querySelectorAll(".track i").forEach(i=>i.style.width=i.dataset.w+"%"); }
+
+function planToggle(li){ const on=toggle("done",dayIdx,+li.dataset.plan); li.classList.toggle("done",on); li.setAttribute("aria-checked",on);
+  anim(li,[{transform:"scale(.985)"},{transform:"none"}],{duration:200}); syncDayCounts(dayIdx);
+  if(on && planDone(dayIdx)===D.days[dayIdx].plan.length) toast("¡Día completo! 🎉"); }
+function onCheck(inp){ const k=inp.dataset.k;
+  if(k==="gen"){ const st=store.get("check2",{}); if(inp.checked) st[inp.dataset.id]=true; else delete st[inp.dataset.id]; store.set("check2",st); }
+  else { const i=+inp.dataset.i, j=+inp.dataset.j; const on=toggle(k,i,j); document.querySelectorAll(`input[data-k="${k}"][data-i="${i}"][data-j="${j}"]`).forEach(x=>{ x.checked=on; x.closest(".item").classList.toggle("on",on); }); syncDayCounts(i); }
+  inp.closest(".item").classList.toggle("on",inp.checked); listProgress(); }
+/* ---------- seguridad & lista ---------- */
+function buildRules(){ $("#rules").innerHTML = D.seg.map(r=>`<div class="rule"><div class="ico">${icon(r[0])}</div><div><b>${esc(r[1])}</b><p>${esc(r[2])}</p></div></div>`).join(""); }
+let lTab="gen", lHide=store.get("lHide",false), openG=store.get("openG",{g0:true,g1:true,g2:true,g3:true});
+const custom=()=>store.get("checkCustom",[]);
+function grp(id,title,sub,done,total,body){ const open = openG[id]!==undefined?openG[id]:false;
+  return `<div class="grp" data-g="${id}" data-open="${open}"><button aria-expanded="${open}"><div style="flex:1;min-width:0"><b>${esc(title)}</b><span class="sub2">${sub}</span></div>
+    <span class="count${done===total&&total?" full":""}">${done}/${total}</span><span class="mini"><i style="width:${total?done/total*100:0}%"></i></span>${icon("chev","ic chev")}</button>
+    <div class="body"><div>${body}</div></div></div>`; }
+function genRow(id,t,del){ const on=!!store.get("check2",{})[id];
+  return `<label class="item${on?" on":""}"><input type="checkbox" data-k="gen" data-id="${id}" ${on?"checked":""}><span class="box">${icon("tick")}</span><span class="txt">${esc(t)}</span>${del?`<button class="del" data-del="${id}" aria-label="Quitar ${esc(t)}">${icon("x")}</button>`:""}</label>`; }
+function buildChecklist(){
+  const st=store.get("check2",{}); let k=0;
+  const gs = D.check.map(([g,items],gi)=>{ const rows=items.map(t=>{const id="c"+(k++); return [id,t];});
+    return grp("g"+gi,g,items.length+" elementos",rows.filter(r=>st[r[0]]).length,rows.length,`<div class="items">${rows.map(r=>genRow(r[0],r[1])).join("")}</div>`); });
+  const cu=custom();
+  gs.push(grp("g3","Mis cosas",cu.length?cu.length+(cu.length===1?" agregada":" agregadas")+" por ustedes":"Agreguen lo que quieran",cu.filter(c=>st[c.id]).length,cu.length,
+    `<div class="items">${cu.map(c=>genRow(c.id,c.t,true)).join("")}</div><form class="add" id="addForm"><input id="addInput" placeholder="Agregar algo a la lista…" aria-label="Nuevo elemento" maxlength="80" autocomplete="off"><button class="btn primary" aria-label="Agregar">${icon("plus")}</button></form>`));
+  $("#lGen").innerHTML=gs.join("");
+  $("#lDay").innerHTML=D.days.map((d,i)=>{ const id="d"+i; if(openG[id]===undefined && i===dayIdx) openG[id]=true;
+    return grp(id,`Día ${d.n} · ${d.wd} ${d.dn}`,esc(d.title),bringDone(i),d.bring.length,`<div class="items">${d.bring.map((t,j)=>checkRow("bring",i,j,t)).join("")}</div>`); }).join("");
+  listProgress();
+}
+function listProgress(){
+  let done,total;
+  if(lTab==="gen"){ const all=$("#lGen").querySelectorAll("input[type=checkbox]"); total=all.length; done=[...all].filter(i=>i.checked).length; }
+  else { total=D.days.reduce((a,d)=>a+d.bring.length,0); done=D.days.reduce((a,d,i)=>a+bringDone(i),0); }
+  const pct = total?Math.round(done/total*100):0;
+  $("#ringFg").style.strokeDashoffset = 194.8*(1-pct/100); $("#ringPct").textContent=pct+"%";
+  $("#lProg").textContent = done===total&&total ? "¡Todo listo!" : `${total-done} pendientes`;
+  $("#lSub").textContent = `${done} de ${total} ${lTab==="gen"?"para antes del viaje":"cosas de los 16 días"}`;
+  document.querySelectorAll("#v-lista .grp").forEach(g=>{ const ins=g.querySelectorAll("input[type=checkbox]"), n=[...ins].filter(i=>i.checked).length, c=g.querySelector(".count"), m=g.querySelector(".mini i");
+    c.textContent=`${n}/${ins.length}`; c.classList.toggle("full",n===ins.length&&ins.length>0); m.style.width=(ins.length?n/ins.length*100:0)+"%"; });
+}
+function setLTab(t){ lTab=t; const el=$("#lTabs"); el.dataset.sel=t==="day"?"1":"0"; el.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));
+  $("#lGen").hidden=t!=="gen"; $("#lDay").hidden=t!=="day"; listProgress(); anim(t==="gen"?$("#lGen"):$("#lDay"),[{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}]); }
+function bindChecklist(){
+  const v=$("#v-lista");
+  v.classList.toggle("lt-hide",lHide); $("#lHide").setAttribute("aria-pressed",lHide);
+  $("#lTabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b&&b.dataset.t!==lTab) setLTab(b.dataset.t); });
+  $("#lHide").addEventListener("click",()=>{ lHide=!lHide; store.set("lHide",lHide); v.classList.toggle("lt-hide",lHide); $("#lHide").setAttribute("aria-pressed",lHide); });
+  v.addEventListener("change",e=>{ const i=e.target; if(i.matches("input[data-k]")) onCheck(i); });
+  v.addEventListener("click",e=>{
+    const del=e.target.closest("[data-del]"); if(del){ e.preventDefault(); const id=del.dataset.del; store.set("checkCustom",custom().filter(c=>c.id!==id)); const st=store.get("check2",{}); delete st[id]; store.set("check2",st); buildChecklist(); toast("Elemento quitado"); return; }
+    const h=e.target.closest(".grp>button"); if(h){ const g=h.parentElement, o=g.dataset.open!=="true"; g.dataset.open=o; h.setAttribute("aria-expanded",o); openG[g.dataset.g]=o; store.set("openG",openG); }
+  });
+  v.addEventListener("submit",e=>{ e.preventDefault(); const inp=$("#addInput"), t=inp.value.trim(); if(!t) return;
+    const cu=custom(); cu.push({id:"u"+Date.now().toString(36),t}); store.set("checkCustom",cu); openG.g3=true; buildChecklist(); const ni=$("#addInput"); if(ni) ni.focus(); toast("Agregado a «Mis cosas»"); });
+  let armed=0;
+  $("#cReset").addEventListener("click",()=>{ const b=$("#cReset");
+    if(Date.now()-armed>3000){ armed=Date.now(); b.textContent="¿Seguro? Toca otra vez"; setTimeout(()=>{ if(Date.now()-armed>=3000) b.textContent="Reiniciar esta lista"; },3100); return; }
+    armed=0; b.textContent="Reiniciar esta lista";
+    if(lTab==="gen") store.set("check2",{}); else { STATE.bring={}; store.set("bring",{}); }
+    buildChecklist(); showDay(dayIdx,0); toast("Lista reiniciada"); });
+}
+
+/* ---------- init ---------- */
+function rerenderMoney(){ syncCur(); showDay(dayIdx,0); buildBudget(); }
+buildNav(); buildStrip(); bindPanel(); bindRutas(); bindWx(); buildRules(); buildChecklist(); bindChecklist(); status();
+document.querySelectorAll("#curCtl button").forEach(b=>b.addEventListener("click",()=>{ if(cur===b.dataset.cur) return; cur=b.dataset.cur; store.set("cur",cur); rerenderMoney(); }));
+const ti = D.days.findIndex(d=>d.iso===todayISO);
+const m = location.hash.match(/^#viaje-(\d+)$/);
+dayIdx = m ? Math.min(16,Math.max(1,+m[1]))-1 : (ti>=0?ti:0);
+showDay(dayIdx,0); buildBudget(); setCity(cityOfDay(D.days[dayIdx])); loadWx(false);
+const hv = location.hash.slice(1); go(VIEWS.some(v=>v[0]===hv)?hv:"viaje",{silent:true});
+requestAnimationFrame(()=>{ syncCur(); centerStrip(false); });
+addEventListener("resize",()=>{ syncCur(); centerStrip(false); });
+addEventListener("scroll",()=>$("#top").classList.toggle("scrolled",scrollY>4),{passive:true});
+if(store.get("seenHint",false)) $("#swipeHint").hidden=true; else setTimeout(()=>store.set("seenHint",true),4000);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(syncCur);
+})();
+</script>
+</body>
+</html>
